@@ -2116,6 +2116,172 @@
       "points": 4.05,
       "pnl": 52.64,
       "r": 0.46
+    },
+    {
+      "symbol": "SPY",
+      "direction": "long",
+      "model": "sweep",
+      "qty": 34,
+      "setup": "Liquidity sweep and reversal",
+      "entry_order_id": "78e247e0-4654-4d3a-a386-e5b0e99bf09d",
+      "entry": 729.77,
+      "entry_time": "2026-11-30T10:35:08.891906-05:00",
+      "stop": 728.9,
+      "target": 732.9,
+      "stop_order_id": null,
+      "target_order_id": null,
+      "context": {
+        "session": "NY AM",
+        "direction": "long",
+        "signal_time": "10:35",
+        "signal_minute": 635,
+        "placed_at": "10:35 ET",
+        "news_count": 0,
+        "headlines": [],
+        "swept_level": "premarket low",
+        "swept_price": 729.26,
+        "sweep_time": "10:35",
+        "sweep_extreme": 728.95,
+        "reclaim_bars": 1,
+        "reclaim_close": 729.59,
+        "levels": {
+          "pm_high": 734.57,
+          "pm_low": 729.26,
+          "pd_high": 731.04,
+          "pd_low": 719.61
+        },
+        "risk_ps": 1.0,
+        "planned_rr": 3.0,
+        "step": 3.0,
+        "single": true,
+        "risk_pct": 0.137,
+        "trend": "downtrend",
+        "volatility": "normal",
+        "atr": 17.11,
+        "atr_pct": 2.34,
+        "price_vs_ma50_pct": -3.61,
+        "ma50_slope_pct": -0.94,
+        "htf_bias": "bearish"
+      },
+      "checklist": [
+        [
+          "Level in play at the open: premarket low 729.26",
+          "MET",
+          null
+        ],
+        [
+          "Sweep: a 5-min bar traded below it at 10:35 (extreme 728.95)",
+          "MET",
+          null
+        ],
+        [
+          "Reclaim: 5-min close 729.59 back above it within 3 bars (10:35)",
+          "MET",
+          null
+        ],
+        [
+          "Entry signal between 09:35 and 11:30 ET",
+          "MET",
+          null
+        ],
+        [
+          "One trade per day for this model",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: max 100 shares and $50,000 per position (34 sh, $24,817); no margin",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: daily loss under $250 (today +0.00)",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: max 3 trades per day",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: stop at entry (bracket order on every lot)",
+          "MET",
+          null
+        ],
+        [
+          "No APPROVED lessons.md rule blocks the entry",
+          "MET",
+          null
+        ],
+        [
+          "Higher-timeframe (weekly) bias agrees with the trade direction",
+          "BORDERLINE",
+          "sweep_htf_not_aligned"
+        ],
+        [
+          "Level reclaimed on the sweep bar itself",
+          "MET",
+          "sweep_slow_reclaim"
+        ],
+        [
+          "Stop at least 0.08% of price from entry",
+          "MET",
+          "sweep_tight_stop"
+        ],
+        [
+          "Entry signal by 10:45 ET",
+          "MET",
+          "sweep_late"
+        ]
+      ],
+      "grade": "B",
+      "grade_reason": "one borderline: Higher-timeframe (weekly) bias agrees with the trade direction",
+      "adopted": false,
+      "lots": [
+        {
+          "k": 1,
+          "qty": 34,
+          "order_id": "78e247e0-4654-4d3a-a386-e5b0e99bf09d",
+          "take": 732.9,
+          "stop": 728.9,
+          "state": "tp",
+          "tp_id": "364d7a85-74ce-4aa8-b774-b87766bd3a81",
+          "stop_id": "500778f8-c9a2-4b4d-acd2-2cd4dcc26066",
+          "fill": 729.767058,
+          "filled_at": "2026-11-30T10:35:08.891906-05:00"
+        }
+      ],
+      "base": 729.9,
+      "step": 3.0,
+      "partials": [
+        {
+          "qty": 34,
+          "price": 732.94,
+          "time": "2026-11-30T11:18:21.233420-05:00",
+          "reason": "Step 1"
+        }
+      ],
+      "futures": {
+        "ticker": "MES1!",
+        "contracts": 2,
+        "lots": [
+          2
+        ],
+        "price": 7324.5,
+        "stop_pct": 0.1192,
+        "risk": 87.0,
+        "sent": [
+          true
+        ],
+        "closed": true
+      },
+      "exit": 732.94,
+      "exit_time": "2026-11-30T11:18:21.233420-05:00",
+      "exit_reason": "Target hit",
+      "points": 3.17,
+      "pnl": 107.78,
+      "r": 3.64
     }
   ],
   "last_review_at": 0,
@@ -2127,7 +2293,8 @@
     "2026-11-20": 1,
     "2026-11-23": 0,
     "2026-11-24": 2,
-    "2026-11-25": 1
+    "2026-11-25": 1,
+    "2026-11-30": 1
   },
   "last_scheduled_run": "2026-11-26",
   "tenam_last_start": "2026-11-13",
@@ -2160,6 +2327,9 @@
     },
     "2026-11-25": {
       "ifvg": 1
+    },
+    "2026-11-30": {
+      "sweep": 1
     }
   }
 }

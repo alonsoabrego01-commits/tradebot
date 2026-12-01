@@ -415,3 +415,41 @@ Grades: A = all rules met, B = one borderline, C = a rule broken (or 2+ borderli
 
 **Grade:** C (2 borderline: Higher-timeframe (weekly) bias agrees with the trade direction; Stop at most 0.6% of price from entry)
 
+## #11 · 2026-11-30 · SPY · LONG · WIN +3.64R · Grade B
+
+**Opened:** 2026-11-30 10:35 ET (NY AM)  
+**Closed:** 2026-11-30 11:18 ET (Target hit)
+
+| Entry | Stop | Target | Exit | Points | R | P&L |
+|---|---|---|---|---|---|---|
+| 729.77 | 728.90 | 732.90 | 732.94 | +3.17 | +3.64R | +107.78 (34 sh) |
+
+- Exit: 34 sh at 732.94 (11:18, Step 1)
+
+**Setup:** Liquidity sweep and reversal: price traded below the premarket low (729.26) at 10:35 (extreme 728.95), then a 5-min close 729.59 back above it at 10:35. Market entry, stop behind the sweep extreme, fixed target 3R away (3.00 per share). Order placed 10:35 ET.
+- Reclaim: on the sweep bar
+- Levels: premarket 729.26–734.57, prior day 719.61–731.04
+- Stop distance: 1.00 per share (0.14% of price)
+
+**Higher-timeframe bias:** bearish (weekly). The long goes against with it.
+
+**Market context:** trend downtrend (price -3.61% vs 50-day MA, 50-day MA -0.94% over 10 days) · volatility normal (daily ATR 2.34% of price) · news: 0 headline(s) in the prior 24h
+
+**Checklist:**
+- MET: Level in play at the open: premarket low 729.26
+- MET: Sweep: a 5-min bar traded below it at 10:35 (extreme 728.95)
+- MET: Reclaim: 5-min close 729.59 back above it within 3 bars (10:35)
+- MET: Entry signal between 09:35 and 11:30 ET
+- MET: One trade per day for this model
+- MET: Hard limit: max 100 shares and $50,000 per position (34 sh, $24,817); no margin
+- MET: Hard limit: daily loss under $250 (today +0.00)
+- MET: Hard limit: max 3 trades per day
+- MET: Hard limit: stop at entry (bracket order on every lot)
+- MET: No APPROVED lessons.md rule blocks the entry
+- BORDERLINE: Higher-timeframe (weekly) bias agrees with the trade direction
+- MET: Level reclaimed on the sweep bar itself
+- MET: Stop at least 0.08% of price from entry
+- MET: Entry signal by 10:45 ET
+
+**Grade:** B (one borderline: Higher-timeframe (weekly) bias agrees with the trade direction)
+
