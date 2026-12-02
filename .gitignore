@@ -5,3 +5,5 @@ __pycache__/
 bot_errors.log
 ninja.log
 ninja_state.json
+local_run.log
+local_run.lock
