@@ -770,6 +770,18 @@ def settle_orphaned(clients, symbol, trade, lots, now, exit_fill):
         lot["state"] = "outside"
 
 
+def cancel_open_orders(client, symbol):
+    """Cancel every open order on the symbol (bracket legs that still hold the shares)."""
+    try:
+        for o in client.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=[symbol], limit=100)):
+            try:
+                client.cancel_order_by_id(o.id)
+            except Exception:
+                pass
+    except Exception as e:
+        log.warning(f"{symbol}: could not list open orders to cancel ({e}).")
+
+
 def flatten_ladder(clients, symbol, reason):
     """Cancel what is resting and close what is left of a scale-out trade at market."""
     client = clients.trading
@@ -793,15 +805,19 @@ def flatten_ladder(clients, symbol, reason):
     trade = state["open"][symbol]
     live = [lot for lot in trade["lots"] if lot["state"] == "open"]
     if live:
-        order = None
-        for _ in range(10):  # the shares are free once the cancels land
-            try:
+        order, error = None, None
+        for attempt in range(40):  # the shares are free once every exit leg's cancel has landed
+            try:          # (on 2026-12-02 a take-profit leg took 14 s to cancel after its stop)
                 order = client.close_position(symbol)
                 break
-            except Exception:
-                time.sleep(1)
+            except Exception as e:
+                error = e
+                if attempt % 5 == 4:
+                    cancel_open_orders(client, symbol)
+                time.sleep(2)
         if order is None:
-            log.error(f"{symbol}: could not close {sum(lot['qty'] for lot in live)} sh at market; check Alpaca.")
+            log.error(f"{symbol}: could not close {sum(lot['qty'] for lot in live)} sh at market ({error}); "
+                      f"check Alpaca. The next run closes it at 9:35.")
             return
         order = bot.wait_for_fill(client, order.id)
         if order.status != OrderStatus.FILLED:

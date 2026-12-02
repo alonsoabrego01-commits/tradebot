@@ -78,6 +78,7 @@ def send(lines):
         f.write("\n".join(lines) + "\n")
     for line in lines:
         log.info(f"Ninja: {line}")
+    return path
 
 
 def order_state(order_id):
@@ -192,6 +193,12 @@ def step(clients, account, day, state):
         if st["status"] == "waiting":
             if not trade or not trade["held"]:
                 continue
+            if not ninja_running():  # an order file left in incoming would fire whenever NinjaTrader opens
+                if not st.get("warned"):
+                    log.error(f"Ninja: {symbol} trade to mirror, but NinjaTrader is not running; not sent. "
+                              f"Open NinjaTrader and connect {account}.")
+                    st["warned"] = True
+                continue
             risk_ps = abs(trade["entry"] - trade["stop"])
             n = webhook.contracts(symbol, risk_ps)
             if n < 1:
@@ -200,8 +207,8 @@ def step(clients, account, day, state):
                 continue
             action = "BUY" if trade["sign"] == 1 else "SELL"
             order_id, line = place(account, instrument, action, n, "MARKET")
-            send([line])
-            st.update(status="entering", instrument=instrument, entry_id=order_id, contracts=n,
+            entry_file = send([line])
+            st.update(status="entering", entry_file=entry_file, instrument=instrument, entry_id=order_id, contracts=n,
                       lots=webhook.lots_for(n, trade["single"]), sign=trade["sign"], alpaca_entry=trade["entry"],
                       alpaca_stop=trade["stop"], takes=trade["takes"], sent_at=bot.now_et().isoformat())
             log.info(f"Ninja: {symbol} {trade['direction']} -> {instrument} {n} contract(s) at market "
@@ -221,6 +228,9 @@ def step(clients, account, day, state):
                     log.error(f"Ninja: {symbol} entry not filled after 2 minutes (state {got}); "
                               f"is ATI on and {account} connected? Check NinjaTrader.")
                     st["status"] = "failed"
+                    if st.get("entry_file") and os.path.exists(st["entry_file"]):
+                        os.remove(st["entry_file"])  # never read by NinjaTrader: don't let it fire later
+                        log.error(f"Ninja: {symbol} removed the unread order file; no futures order was placed.")
                 continue
             fill, sign, tick = got[2], st["sign"], spec["tick"]
             ratio = fill / st["alpaca_entry"]
