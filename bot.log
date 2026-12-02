@@ -1124,3 +1124,40 @@
 2026-12-01 22:22:07  INFO    SPY sweep: started after its 11:30 ET cutoff. Nothing to do today.
 2026-12-01 22:22:07  INFO    Intraday: no open intraday trade. Done for the day.
 2026-12-01 22:22:07  INFO    ===== Intraday models finished =====
+2026-12-02 09:20:08  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep) =====
+2026-12-02 09:20:08  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-02 09:20:08  INFO    Last 11 trades: win rate 73%, avg R +1.00, grades {'A': 2, 'B': 4, 'C': 5}, losses by class {'b': 2, 'c': 1}
+2026-12-02 09:35:05  INFO    QQQ: ignoring today's incomplete bar; using completed days only.
+2026-12-02 09:35:05  INFO    SPY: ignoring today's incomplete bar; using completed days only.
+2026-12-02 09:35:05  INFO    SPY sweep: premarket 735.58-741.23 | prior day 733.44-740.24
+2026-12-02 09:35:05  INFO    SPY sweep: 09:35 no sweep and reclaim yet.
+2026-12-02 09:40:05  INFO    SPY sweep: 09:40 no sweep and reclaim yet.
+2026-12-02 09:45:05  INFO    SPY sweep: 09:45 no sweep and reclaim yet.
+2026-12-02 09:50:05  INFO    SPY sweep: 09:50 no sweep and reclaim yet.
+2026-12-02 09:55:05  INFO    SPY sweep: 09:55 no sweep and reclaim yet.
+2026-12-02 10:00:07  INFO    SPY sweep: SHORT signal (swept the premarket high 741.23 to 741.24, 5-min close 739.93 back below it): market near 739.97, stop 741.29, 33 sh, risk $43.56. Target 736.01 (3R), one bracket.
+2026-12-02 10:00:07  INFO    SPY sweep: grade A (all rules met).
+2026-12-02 10:00:07  INFO    SPY sweep: submitted SHORT ladder of 1 bracket order(s), 33 sh.
+2026-12-02 10:00:29  INFO    SPY sweep: lot 1 filled, 33 sh at 740.09 (take-profit 736.01, stop 741.29).
+2026-12-02 10:00:32  INFO    Futures: sent {"ticker": "MES1!", "action": "sell", "quantity": 1, "orderType": "market", "price": 7426.5, "takeProfit": {"percent": 0.5513}, "stopLoss": {"type": "stop", "percent": 0.1621}, "message": "sweep short lot 1/1"} -> ok
+2026-12-02 10:00:32  INFO    Futures: SPY -> MES1! short 1 contract(s) near 7426.50 in lots 1, stop 0.1621% away, risk about $60.
+2026-12-02 11:10:05  INFO    QQQ ifvg: LONG signal (bullish order flow, 5-min close 665.67 above the bearish gap 665.17-665.62): limit 665.62, stop 661.96, 34 sh, risk $124.44. Scale-out every 2.40 (0.66R): 17 / 9 / 4 / 2 / 1 / 1 sh from 668.02.
+2026-12-02 11:10:05  INFO    QQQ ifvg: grade C (2 borderline: Higher-timeframe (weekly) bias agrees with the trade direction; Gap formed within the last 30 minutes).
+2026-12-02 11:10:05  INFO    QQQ ifvg: submitted LONG ladder of 6 bracket order(s), 34 sh.
+2026-12-02 11:10:05  INFO    QQQ ifvg: limit order(s) resting until 11:55 ET.
+2026-12-02 11:21:06  INFO    QQQ ifvg: lot 1 filled, 17 sh at 665.57 (take-profit 668.02, stop 661.96).
+2026-12-02 11:21:06  INFO    QQQ ifvg: lot 2 filled, 9 sh at 665.58 (take-profit 670.42, stop 661.96).
+2026-12-02 11:21:06  INFO    QQQ ifvg: lot 3 filled, 4 sh at 665.62 (take-profit 672.82, stop 661.96).
+2026-12-02 11:21:06  INFO    QQQ ifvg: lot 4 filled, 2 sh at 665.60 (take-profit 675.22, stop 661.96).
+2026-12-02 11:21:06  INFO    QQQ ifvg: lot 5 filled, 1 sh at 665.62 (take-profit 677.62, stop 661.96).
+2026-12-02 11:21:06  INFO    QQQ ifvg: lot 6 filled, 1 sh at 665.61 (take-profit 680.02, stop 661.96).
+2026-12-02 11:21:07  INFO    Futures: sent {"ticker": "MNQ1!", "action": "buy", "quantity": 1, "orderType": "market", "price": 27388.0, "takeProfit": {"percent": 0.3666}, "stopLoss": {"type": "stop", "percent": 0.5439}, "message": "ifvg long lot 1/1"} -> ok
+2026-12-02 11:21:07  INFO    Futures: QQQ -> MNQ1! long 1 contract(s) near 27388.00 in lots 1, stop 0.5439% away, risk about $298.
+2026-12-02 12:39:09  INFO    QQQ ifvg: step 1: closed 17 sh at 668.02.
+2026-12-02 12:39:10  INFO    QQQ ifvg: step 1 filled; stop on lot 2 (9 sh) moved to 665.62.
+2026-12-02 12:39:10  INFO    QQQ ifvg: step 1 filled; stop on lot 3 (4 sh) moved to 665.62.
+2026-12-02 12:39:10  INFO    QQQ ifvg: step 1 filled; stop on lot 4 (2 sh) moved to 665.62.
+2026-12-02 12:39:10  INFO    QQQ ifvg: step 1 filled; stop on lot 5 (1 sh) moved to 665.62.
+2026-12-02 12:39:10  INFO    QQQ ifvg: step 1 filled; stop on lot 6 (1 sh) moved to 665.62.
+2026-12-02 14:55:13  INFO    Intraday: still in SPY, QQQ at this run's time limit; stops and take-profits are on Alpaca and the 15:55 job takes over.
+2026-12-02 14:55:13  INFO    ===== Intraday models finished =====
