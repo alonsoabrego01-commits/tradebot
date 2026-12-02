@@ -1,16 +1,11 @@
 name: Intraday flatten (15:55 ET)
 
+# Started by an outside timer (cron-job.org, 14:50 ET on weekdays) through GitHub's API: GitHub's
+# own schedule started runs hours late in late Nov 2026, so it is no longer used. This job takes
+# over the watching of an open trade when the morning job reaches its time limit (5h35m after
+# 9:20 = 14:55; it queues behind it until then), manages it and closes it at 15:55 itself.
+# Days with no open intraday trade exit within seconds.
 on:
-  schedule:
-    # GitHub often starts scheduled jobs 30-50 minutes late, and this job also takes over the
-    # watching of an open trade when the morning job reaches its time limit. It starts between
-    # 14:00 and 15:30 ET (19:xx UTC in summer, 20:xx UTC in winter, plus the other season's
-    # times), waits its turn behind the morning job, and manages the trade until 15:55 itself.
-    # Starts outside 13:30-15:58 ET, and days with no open intraday trade, exit within seconds.
-    - cron: "0 19 * * 1-5"
-    - cron: "30 19 * * 1-5"
-    - cron: "0 20 * * 1-5"
-    - cron: "30 20 * * 1-5"
   workflow_dispatch:
 
 concurrency:
@@ -39,12 +34,7 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           TRADERSPOST_WEBHOOK_URL: ${{ secrets.TRADERSPOST_WEBHOOK_URL }}
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            python intraday.py --flatten --scheduled
-          else
-            python intraday.py --flatten
-          fi
+        run: python intraday.py --flatten
 
       - name: Save journal, lessons, state and log
         if: always()

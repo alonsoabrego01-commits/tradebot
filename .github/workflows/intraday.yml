@@ -1,22 +1,16 @@
 name: Intraday models (QQQ inverse FVG, SPY liquidity sweep)
 
+# Started by an outside timer (cron-job.org, 9:20 ET on weekdays) through GitHub's API with
+# mode=live: GitHub's own schedule started runs hours late or not at all in late Nov 2026, so it
+# is no longer used. A live start runs intraday.py --scheduled, which only acts on the first start
+# between 8:40 and 10:30 ET each day, waits for 9:35 itself, and skips any later start.
 on:
-  schedule:
-    # UTC times; GitHub ignores daylight saving and often starts jobs up to an hour late, so
-    # these aim at 8:20 and 8:50 ET in both seasons, with later backups. intraday.py --scheduled
-    # only acts on the first start between 8:40 and 10:30 ET, waits for 9:35 itself, and reads
-    # the opening bars from market data, so a late start still sees the whole morning.
-    - cron: "20 12 * * 1-5"
-    - cron: "50 12 * * 1-5"
-    - cron: "20 13 * * 1-5"
-    - cron: "50 13 * * 1-5"
-    - cron: "20 14 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
-        description: "Manual runs are dry runs (no orders); live trading only runs on the schedule"
+        description: "dry-run places no orders; live trades (only acts between 8:40 and 10:30 ET, once a day)"
         type: choice
-        options: [dry-run]
+        options: [dry-run, live]
         default: dry-run
 
 concurrency:
@@ -44,7 +38,7 @@ jobs:
       # it while it waits behind this one, it runs here. bot.py --scheduled still runs only once
       # per day between 9:30 and 12:00 ET, so on most days these steps exit in a second.
       - name: Daily crossover, if this job started late and it hasn't run yet today
-        if: github.event_name == 'schedule'
+        if: inputs.mode == 'live'
         continue-on-error: true
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
@@ -57,14 +51,14 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           TRADERSPOST_WEBHOOK_URL: ${{ secrets.TRADERSPOST_WEBHOOK_URL }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ inputs.mode }}" = "live" ]; then
             python intraday.py --scheduled
           else
             python intraday.py --dry-run
           fi
 
       - name: Daily crossover, if it hasn't run yet today
-        if: always() && github.event_name == 'schedule'
+        if: always() && inputs.mode == 'live'
         continue-on-error: true
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
