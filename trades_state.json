@@ -149,229 +149,8 @@
         "risk": 60.0,
         "sent": [
           true
-        ]
-      }
-    },
-    "QQQ": {
-      "symbol": "QQQ",
-      "direction": "long",
-      "model": "ifvg",
-      "qty": 34,
-      "setup": "Inverse fair value gap with the order flow",
-      "entry_order_id": "892ab491-5751-4c29-bb14-0302f65f986d",
-      "entry": 665.58,
-      "entry_time": "2026-12-02T11:21:02.863338-05:00",
-      "stop": 661.96,
-      "target": 668.02,
-      "stop_order_id": null,
-      "target_order_id": null,
-      "context": {
-        "session": "NY AM",
-        "direction": "long",
-        "signal_time": "11:10",
-        "signal_minute": 670,
-        "placed_at": "11:10 ET",
-        "news_count": 0,
-        "headlines": [],
-        "flow": "bullish",
-        "gap_low": 665.17,
-        "gap_high": 665.62,
-        "gap_time": "10:25",
-        "gap_age_bars": 9,
-        "inversion_close": 665.67,
-        "limit": 665.62,
-        "leg_extreme": 662.01,
-        "risk_ps": 3.66,
-        "planned_rr": 0.66,
-        "step": 2.4,
-        "single": false,
-        "risk_pct": 0.55,
-        "trend": "downtrend",
-        "volatility": "high",
-        "atr": 22.13,
-        "atr_pct": 3.32,
-        "price_vs_ma50_pct": -5.32,
-        "ma50_slope_pct": -1.89,
-        "htf_bias": "bearish"
-      },
-      "checklist": [
-        [
-          "Order flow bullish: the last break of structure was up",
-          "MET",
-          null
         ],
-        [
-          "Bearish fair value gap 665.17-665.62 formed at 10:25, within 12 bars",
-          "MET",
-          null
-        ],
-        [
-          "Inverted: 5-min close 665.67 above it at 11:10",
-          "MET",
-          null
-        ],
-        [
-          "Setup completed between 10:00 and 12:00 ET",
-          "MET",
-          null
-        ],
-        [
-          "Limit entry at the retest of the gap (665.62), good for 45 minutes",
-          "MET",
-          null
-        ],
-        [
-          "One trade per day for this model",
-          "MET",
-          null
-        ],
-        [
-          "Hard limit: max 100 shares and $50,000 per position (34 sh, $22,631); no margin",
-          "MET",
-          null
-        ],
-        [
-          "Hard limit: daily loss under $250 (today +15.90)",
-          "MET",
-          null
-        ],
-        [
-          "Hard limit: max 3 trades per day",
-          "MET",
-          null
-        ],
-        [
-          "Hard limit: stop at entry (bracket order on every lot)",
-          "MET",
-          null
-        ],
-        [
-          "No APPROVED lessons.md rule blocks the entry",
-          "MET",
-          null
-        ],
-        [
-          "Higher-timeframe (weekly) bias agrees with the trade direction",
-          "BORDERLINE",
-          "ifvg_htf_not_aligned"
-        ],
-        [
-          "Gap formed within the last 30 minutes",
-          "BORDERLINE",
-          "ifvg_old_gap"
-        ],
-        [
-          "Stop at least 0.08% of price from entry",
-          "MET",
-          "ifvg_tight_stop"
-        ],
-        [
-          "Stop at most 0.6% of price from entry",
-          "MET",
-          "ifvg_wide_stop"
-        ]
-      ],
-      "grade": "C",
-      "grade_reason": "2 borderline: Higher-timeframe (weekly) bias agrees with the trade direction; Gap formed within the last 30 minutes",
-      "adopted": false,
-      "lots": [
-        {
-          "k": 1,
-          "qty": 17,
-          "order_id": "892ab491-5751-4c29-bb14-0302f65f986d",
-          "take": 668.02,
-          "stop": 661.96,
-          "state": "tp",
-          "tp_id": "fadd081d-18b0-4462-b591-a74ac61e3b0d",
-          "stop_id": "774445bc-c4fb-4cf9-84a2-99c75ec474c4",
-          "fill": 665.572941,
-          "filled_at": "2026-12-02T11:21:04.039154-05:00"
-        },
-        {
-          "k": 2,
-          "qty": 9,
-          "order_id": "e63ed805-9e38-450a-9ea0-134d37629508",
-          "take": 670.42,
-          "stop": 665.62,
-          "state": "open",
-          "tp_id": "327d3ac4-62b2-4bdc-92b2-52956076003a",
-          "stop_id": "c6b38cee-1a22-4b73-8b5d-df84b24aaa51",
-          "fill": 665.58,
-          "filled_at": "2026-12-02T11:21:05.348093-05:00"
-        },
-        {
-          "k": 3,
-          "qty": 4,
-          "order_id": "287fe21c-1eeb-4d94-b205-bfbab5e7760e",
-          "take": 672.82,
-          "stop": 665.62,
-          "state": "open",
-          "tp_id": "2e152061-2852-4715-9be5-dcfc04440777",
-          "stop_id": "70556236-07b2-45b8-9217-bb4159c509ce",
-          "fill": 665.62,
-          "filled_at": "2026-12-02T11:21:03.036631-05:00"
-        },
-        {
-          "k": 4,
-          "qty": 2,
-          "order_id": "b67d48da-4720-4a25-b0e5-c12e5ae43617",
-          "take": 675.22,
-          "stop": 665.62,
-          "state": "open",
-          "tp_id": "d5db044c-c78b-4df7-8c90-576bf9d1e87c",
-          "stop_id": "407065ba-9b8e-429e-acd1-f2d08a3efb17",
-          "fill": 665.595,
-          "filled_at": "2026-12-02T11:21:03.888462-05:00"
-        },
-        {
-          "k": 5,
-          "qty": 1,
-          "order_id": "a722db55-7df3-4a23-92a9-caea569d1f05",
-          "take": 677.62,
-          "stop": 665.62,
-          "state": "open",
-          "tp_id": "dce08b21-6add-4515-990c-e8b56b6d7353",
-          "stop_id": "1876a5cf-05d5-4171-b40f-530b0e15b3e0",
-          "fill": 665.62,
-          "filled_at": "2026-12-02T11:21:02.863338-05:00"
-        },
-        {
-          "k": 6,
-          "qty": 1,
-          "order_id": "d49c55c5-2cc8-4581-894c-510f219600ea",
-          "take": 680.02,
-          "stop": 665.62,
-          "state": "open",
-          "tp_id": "b70a6d51-8dd8-4826-8ecb-be8807c1305b",
-          "stop_id": "9ee0b4d2-7175-4445-9a60-3164e0fae93e",
-          "fill": 665.61,
-          "filled_at": "2026-12-02T11:21:03.229366-05:00"
-        }
-      ],
-      "base": 665.62,
-      "step": 2.4,
-      "partials": [
-        {
-          "qty": 17,
-          "price": 668.02,
-          "time": "2026-12-02T12:39:04.378169-05:00",
-          "reason": "Step 1"
-        }
-      ],
-      "signal_start": "2026-12-02T11:10:00-05:00",
-      "expire": "2026-12-02T11:55:00-05:00",
-      "futures": {
-        "ticker": "MNQ1!",
-        "contracts": 1,
-        "lots": [
-          1
-        ],
-        "price": 27388.0,
-        "stop_pct": 0.5439,
-        "risk": 298.29,
-        "sent": [
-          true
-        ]
+        "closed": true
       }
     }
   },
@@ -2657,6 +2436,241 @@
       "points": 3.17,
       "pnl": 107.78,
       "r": 3.64
+    },
+    {
+      "symbol": "QQQ",
+      "direction": "long",
+      "model": "ifvg",
+      "qty": 34,
+      "setup": "Inverse fair value gap with the order flow",
+      "entry_order_id": "892ab491-5751-4c29-bb14-0302f65f986d",
+      "entry": 665.58,
+      "entry_time": "2026-12-02T11:21:02.863338-05:00",
+      "stop": 661.96,
+      "target": 668.02,
+      "stop_order_id": null,
+      "target_order_id": null,
+      "context": {
+        "session": "NY AM",
+        "direction": "long",
+        "signal_time": "11:10",
+        "signal_minute": 670,
+        "placed_at": "11:10 ET",
+        "news_count": 0,
+        "headlines": [],
+        "flow": "bullish",
+        "gap_low": 665.17,
+        "gap_high": 665.62,
+        "gap_time": "10:25",
+        "gap_age_bars": 9,
+        "inversion_close": 665.67,
+        "limit": 665.62,
+        "leg_extreme": 662.01,
+        "risk_ps": 3.66,
+        "planned_rr": 0.66,
+        "step": 2.4,
+        "single": false,
+        "risk_pct": 0.55,
+        "trend": "downtrend",
+        "volatility": "high",
+        "atr": 22.13,
+        "atr_pct": 3.32,
+        "price_vs_ma50_pct": -5.32,
+        "ma50_slope_pct": -1.89,
+        "htf_bias": "bearish"
+      },
+      "checklist": [
+        [
+          "Order flow bullish: the last break of structure was up",
+          "MET",
+          null
+        ],
+        [
+          "Bearish fair value gap 665.17-665.62 formed at 10:25, within 12 bars",
+          "MET",
+          null
+        ],
+        [
+          "Inverted: 5-min close 665.67 above it at 11:10",
+          "MET",
+          null
+        ],
+        [
+          "Setup completed between 10:00 and 12:00 ET",
+          "MET",
+          null
+        ],
+        [
+          "Limit entry at the retest of the gap (665.62), good for 45 minutes",
+          "MET",
+          null
+        ],
+        [
+          "One trade per day for this model",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: max 100 shares and $50,000 per position (34 sh, $22,631); no margin",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: daily loss under $250 (today +15.90)",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: max 3 trades per day",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: stop at entry (bracket order on every lot)",
+          "MET",
+          null
+        ],
+        [
+          "No APPROVED lessons.md rule blocks the entry",
+          "MET",
+          null
+        ],
+        [
+          "Higher-timeframe (weekly) bias agrees with the trade direction",
+          "BORDERLINE",
+          "ifvg_htf_not_aligned"
+        ],
+        [
+          "Gap formed within the last 30 minutes",
+          "BORDERLINE",
+          "ifvg_old_gap"
+        ],
+        [
+          "Stop at least 0.08% of price from entry",
+          "MET",
+          "ifvg_tight_stop"
+        ],
+        [
+          "Stop at most 0.6% of price from entry",
+          "MET",
+          "ifvg_wide_stop"
+        ]
+      ],
+      "grade": "C",
+      "grade_reason": "2 borderline: Higher-timeframe (weekly) bias agrees with the trade direction; Gap formed within the last 30 minutes",
+      "adopted": false,
+      "lots": [
+        {
+          "k": 1,
+          "qty": 17,
+          "order_id": "892ab491-5751-4c29-bb14-0302f65f986d",
+          "take": 668.02,
+          "stop": 661.96,
+          "state": "tp",
+          "tp_id": "fadd081d-18b0-4462-b591-a74ac61e3b0d",
+          "stop_id": "774445bc-c4fb-4cf9-84a2-99c75ec474c4",
+          "fill": 665.572941,
+          "filled_at": "2026-12-02T11:21:04.039154-05:00"
+        },
+        {
+          "k": 2,
+          "qty": 9,
+          "order_id": "e63ed805-9e38-450a-9ea0-134d37629508",
+          "take": 670.42,
+          "stop": 665.62,
+          "state": "flat",
+          "tp_id": "327d3ac4-62b2-4bdc-92b2-52956076003a",
+          "stop_id": "c6b38cee-1a22-4b73-8b5d-df84b24aaa51",
+          "fill": 665.58,
+          "filled_at": "2026-12-02T11:21:05.348093-05:00"
+        },
+        {
+          "k": 3,
+          "qty": 4,
+          "order_id": "287fe21c-1eeb-4d94-b205-bfbab5e7760e",
+          "take": 672.82,
+          "stop": 665.62,
+          "state": "flat",
+          "tp_id": "2e152061-2852-4715-9be5-dcfc04440777",
+          "stop_id": "70556236-07b2-45b8-9217-bb4159c509ce",
+          "fill": 665.62,
+          "filled_at": "2026-12-02T11:21:03.036631-05:00"
+        },
+        {
+          "k": 4,
+          "qty": 2,
+          "order_id": "b67d48da-4720-4a25-b0e5-c12e5ae43617",
+          "take": 675.22,
+          "stop": 665.62,
+          "state": "flat",
+          "tp_id": "d5db044c-c78b-4df7-8c90-576bf9d1e87c",
+          "stop_id": "407065ba-9b8e-429e-acd1-f2d08a3efb17",
+          "fill": 665.595,
+          "filled_at": "2026-12-02T11:21:03.888462-05:00"
+        },
+        {
+          "k": 5,
+          "qty": 1,
+          "order_id": "a722db55-7df3-4a23-92a9-caea569d1f05",
+          "take": 677.62,
+          "stop": 665.62,
+          "state": "flat",
+          "tp_id": "dce08b21-6add-4515-990c-e8b56b6d7353",
+          "stop_id": "1876a5cf-05d5-4171-b40f-530b0e15b3e0",
+          "fill": 665.62,
+          "filled_at": "2026-12-02T11:21:02.863338-05:00"
+        },
+        {
+          "k": 6,
+          "qty": 1,
+          "order_id": "d49c55c5-2cc8-4581-894c-510f219600ea",
+          "take": 680.02,
+          "stop": 665.62,
+          "state": "flat",
+          "tp_id": "b70a6d51-8dd8-4826-8ecb-be8807c1305b",
+          "stop_id": "9ee0b4d2-7175-4445-9a60-3164e0fae93e",
+          "fill": 665.61,
+          "filled_at": "2026-12-02T11:21:03.229366-05:00"
+        }
+      ],
+      "base": 665.62,
+      "step": 2.4,
+      "partials": [
+        {
+          "qty": 17,
+          "price": 668.02,
+          "time": "2026-12-02T12:39:04.378169-05:00",
+          "reason": "Step 1"
+        },
+        {
+          "qty": 17,
+          "price": 666.89,
+          "time": "2026-12-02T15:55:53.172086-05:00",
+          "reason": "End-of-day flatten (15:55)"
+        }
+      ],
+      "signal_start": "2026-12-02T11:10:00-05:00",
+      "expire": "2026-12-02T11:55:00-05:00",
+      "futures": {
+        "ticker": "MNQ1!",
+        "contracts": 1,
+        "lots": [
+          1
+        ],
+        "price": 27388.0,
+        "stop_pct": 0.5439,
+        "risk": 298.29,
+        "sent": [
+          true
+        ],
+        "closed": true
+      },
+      "exit": 667.46,
+      "exit_time": "2026-12-02T15:55:53.172086-05:00",
+      "exit_reason": "End-of-day flatten (15:55) after step 1",
+      "points": 1.87,
+      "pnl": 63.75,
+      "r": 0.52
     }
   ],
   "last_review_at": 0,
