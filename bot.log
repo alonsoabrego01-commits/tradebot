@@ -1184,3 +1184,6 @@
 2026-12-02 19:50:01  INFO    SPY sweep: already traded today.
 2026-12-02 19:50:01  INFO    Intraday: dry run finished; nothing was placed, changed or closed.
 2026-12-02 19:50:01  INFO    ===== Intraday models finished =====
+2026-12-03 09:20:59  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep) =====
+2026-12-03 09:20:59  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-03 09:20:59  INFO    Last 12 trades: win rate 75%, avg R +0.96, grades {'A': 2, 'B': 4, 'C': 6}, losses by class {'b': 2, 'c': 1}
