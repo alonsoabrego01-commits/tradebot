@@ -782,6 +782,22 @@ def cancel_open_orders(client, symbol):
         log.warning(f"{symbol}: could not list open orders to cancel ({e}).")
 
 
+class ReadOnlyTrading:
+    """Dry runs: reads go to Alpaca; anything that would place, change or cancel an order raises."""
+    BLOCKED = {"submit_order", "cancel_order_by_id", "cancel_orders", "replace_order_by_id",
+               "close_position", "close_all_positions"}
+
+    def __init__(self, client):
+        self._client = client
+
+    def __getattr__(self, name):
+        if name in self.BLOCKED:
+            def refuse(*args, **kwargs):
+                raise RuntimeError(f"dry run: {name} is blocked")
+            return refuse
+        return getattr(self._client, name)
+
+
 def flatten_ladder(clients, symbol, reason):
     """Cancel what is resting and close what is left of a scale-out trade at market."""
     client = clients.trading
@@ -1025,6 +1041,8 @@ def decision_end(day, key):
 def run_live(args):
     started = bot.now_et()
     clients = bot.Clients()
+    if args.dry_run:
+        clients.trading = ReadOnlyTrading(clients.trading)
     day = started.date().isoformat()
     keys = [args.model] if args.model else list(MODELS)
     names = ", ".join(f"{MODELS[k]['symbol']} {k}" for k in keys)
@@ -1042,9 +1060,10 @@ def run_live(args):
 
     if bot.now_et() < last_decision:
         sleep_until(et_time(day, "09:35:05"))  # the first 5-minute bar completes at 9:35
-    sync(clients)
-    if flatten_open_trades(clients, "Flatten of a previous day's trade (missed the end-of-day close)", only_before=day):
-        log.info("Intraday: closed a trade left open from a previous day.")
+    if not args.dry_run:  # a dry run only reads: no syncing, closing or journaling of real trades
+        sync(clients)
+        if flatten_open_trades(clients, "Flatten of a previous day's trade (missed the end-of-day close)", only_before=day):
+            log.info("Intraday: closed a trade left open from a previous day.")
 
     state = fresh_state()
     pending = []
@@ -1076,7 +1095,14 @@ def run_live(args):
         if not pending or bot.now_et() >= min(last_decision + pd.Timedelta(minutes=2), flatten_at):
             break
         # until the next 5-minute bar: pick up fills and move stops on anything already open
-        wait_and_sync(clients, bot.now_et().floor("5min") + FIVE + pd.Timedelta(seconds=5))
+        next_bar = bot.now_et().floor("5min") + FIVE + pd.Timedelta(seconds=5)
+        if args.dry_run:
+            sleep_until(next_bar)
+        else:
+            wait_and_sync(clients, next_bar)
+    if args.dry_run:
+        log.info("Intraday: dry run finished; nothing was placed, changed or closed.")
+        return
     for key in pending:  # never leave an entry order resting with nobody watching it
         if MODELS[key].get("limit"):
             cancel_resting(clients, key, "end of the entry window")

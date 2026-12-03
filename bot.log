@@ -1168,3 +1168,19 @@
 2026-12-02 15:55:30  INFO    Futures: sent {"ticker": "MNQ1!", "action": "exit", "orderType": "market", "cancel": true, "message": "ifvg: End-of-day flatten (15:55)"} -> ok
 2026-12-02 15:55:53  INFO    QQQ: closed the remaining 17 sh at 666.89 (End-of-day flatten (15:55)).
 2026-12-02 15:55:53  INFO    QQQ: trade closed (End-of-day flatten (15:55) after step 1) at 667.46, P&L +63.75 (+0.52R, grade C). Journal updated.
+2026-12-02 19:48:52  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep, dry run) =====
+2026-12-02 19:48:52  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-02 19:48:52  INFO    Last 12 trades: win rate 75%, avg R +0.96, grades {'A': 2, 'B': 4, 'C': 6}, losses by class {'b': 2, 'c': 1}
+2026-12-02 19:49:08  WARNING SPY sweep: the stop on 33 sh was cancelled outside the bot; closed them at market.
+2026-12-02 19:49:08  INFO    SPY sweep: entry order(s) cancelled unfilled.
+2026-12-02 19:49:08  INFO    QQQ ifvg: already traded today.
+2026-12-02 19:49:08  INFO    SPY sweep: started after its 11:30 ET cutoff. Nothing to do today.
+2026-12-02 19:49:08  INFO    Intraday: no open intraday trade. Done for the day.
+2026-12-02 19:49:08  INFO    ===== Intraday models finished =====
+2026-12-02 19:50:00  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep, dry run) =====
+2026-12-02 19:50:00  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-02 19:50:00  INFO    Last 12 trades: win rate 75%, avg R +0.96, grades {'A': 2, 'B': 4, 'C': 6}, losses by class {'b': 2, 'c': 1}
+2026-12-02 19:50:01  INFO    QQQ ifvg: already traded today.
+2026-12-02 19:50:01  INFO    SPY sweep: already traded today.
+2026-12-02 19:50:01  INFO    Intraday: dry run finished; nothing was placed, changed or closed.
+2026-12-02 19:50:01  INFO    ===== Intraday models finished =====
