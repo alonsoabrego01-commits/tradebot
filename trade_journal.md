@@ -492,3 +492,41 @@ Grades: A = all rules met, B = one borderline, C = a rule broken (or 2+ borderli
 
 **Grade:** C (2 borderline: Higher-timeframe (weekly) bias agrees with the trade direction; Gap formed within the last 30 minutes)
 
+## #13 · 2026-12-02 · SPY · SHORT · WIN +4.90R · Grade A
+
+**Opened:** 2026-12-02 10:00 ET (NY AM)  
+**Closed:** 2026-12-03 09:31 ET (Closed outside the bot)
+
+| Entry | Stop | Target | Exit | Points | R | P&L |
+|---|---|---|---|---|---|---|
+| 740.09 | 741.29 | 736.01 | 734.21 | +5.88 | +4.90R | +194.04 (33 sh) |
+
+- Exit: 33 sh at 734.21 (09:31, Closed outside the bot)
+
+**Setup:** Liquidity sweep and reversal: price traded above the premarket high (741.23) at 10:00 (extreme 741.24), then a 5-min close 739.93 back below it at 10:00. Market entry, stop behind the sweep extreme, fixed target 3R away (3.96 per share). Order placed 10:00 ET.
+- Reclaim: on the sweep bar
+- Levels: premarket 735.58–741.23, prior day 733.44–740.24
+- Stop distance: 1.32 per share (0.18% of price)
+
+**Higher-timeframe bias:** bearish (weekly). The short agrees with it.
+
+**Market context:** trend downtrend (price -2.11% vs 50-day MA, 50-day MA -0.99% over 10 days) · volatility normal (daily ATR 2.18% of price) · news: 0 headline(s) in the prior 24h
+
+**Checklist:**
+- MET: Level in play at the open: premarket high 741.23
+- MET: Sweep: a 5-min bar traded above it at 10:00 (extreme 741.24)
+- MET: Reclaim: 5-min close 739.93 back below it within 3 bars (10:00)
+- MET: Entry signal between 09:35 and 11:30 ET
+- MET: One trade per day for this model
+- MET: Hard limit: max 100 shares and $50,000 per position (33 sh, $24,419); no margin
+- MET: Hard limit: daily loss under $250 (today +0.00)
+- MET: Hard limit: max 3 trades per day
+- MET: Hard limit: stop at entry (bracket order on every lot)
+- MET: No APPROVED lessons.md rule blocks the entry
+- MET: Higher-timeframe (weekly) bias agrees with the trade direction
+- MET: Level reclaimed on the sweep bar itself
+- MET: Stop at least 0.08% of price from entry
+- MET: Entry signal by 10:45 ET
+
+**Grade:** A (all rules met)
+

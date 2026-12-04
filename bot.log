@@ -1187,3 +1187,20 @@
 2026-12-03 09:20:59  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep) =====
 2026-12-03 09:20:59  INFO    Active rules (APPROVED in lessons.md): none
 2026-12-03 09:20:59  INFO    Last 12 trades: win rate 75%, avg R +0.96, grades {'A': 2, 'B': 4, 'C': 6}, losses by class {'b': 2, 'c': 1}
+2026-12-04 09:28:28  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep) =====
+2026-12-04 09:28:28  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-04 09:28:28  INFO    Last 12 trades: win rate 75%, avg R +0.96, grades {'A': 2, 'B': 4, 'C': 6}, losses by class {'b': 2, 'c': 1}
+2026-12-04 09:35:05  WARNING SPY sweep: 33 sh were closed outside the bot at 734.21; recorded.
+2026-12-04 09:35:05  INFO    SPY: trade closed (Closed outside the bot) at 734.21, P&L +194.04 (+4.90R, grade A). Journal updated.
+2026-12-04 09:35:05  INFO    QQQ: ignoring today's incomplete bar; using completed days only.
+2026-12-04 09:35:05  INFO    SPY: ignoring today's incomplete bar; using completed days only.
+2026-12-04 09:35:05  INFO    SPY sweep: premarket 729.69-737.44 | prior day 732.98-740.74
+2026-12-04 09:35:05  INFO    SPY sweep: 09:35 no sweep and reclaim yet.
+2026-12-04 09:40:05  INFO    SPY sweep: 09:40 no sweep and reclaim yet.
+2026-12-04 09:45:05  INFO    SPY sweep: 09:45 no sweep and reclaim yet.
+2026-12-04 09:50:05  INFO    SPY sweep: 09:50 no sweep and reclaim yet.
+2026-12-04 09:55:05  INFO    SPY sweep: 09:55 no sweep and reclaim yet.
+2026-12-04 14:49:53  INFO    QQQ ifvg: NO TRADE: no setup filled by 12:00 ET.
+2026-12-04 14:49:53  INFO    SPY sweep: NO TRADE: the signal (swept the premarket low 729.69 to 728.92, 5-min close 730.70 back above it) completed at 10:15, before the bot was watching (now 14:49); too late to act on it.
+2026-12-04 14:49:53  INFO    Intraday: no open intraday trade. Done for the day.
+2026-12-04 14:49:53  INFO    ===== Intraday models finished =====
