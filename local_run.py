@@ -20,6 +20,7 @@ import time
 REPO = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(REPO, "local_run.log")
 LOCK = os.path.join(REPO, "local_run.lock")
+NO_WINDOW = 0x08000000  # CREATE_NO_WINDOW: no console window that could be closed by accident
 SAVED = ["trades_state.json", "trade_journal.md", "lessons.md", "bot.log"]
 JOBS = {
     "morning": [["bot.py", "--scheduled"], ["intraday.py", "--scheduled"], ["bot.py", "--scheduled"]],
@@ -34,7 +35,8 @@ def note(text):
 
 def run(cmd):
     with open(LOG, "a", encoding="utf-8") as f:
-        result = subprocess.run(cmd, cwd=REPO, stdout=f, stderr=subprocess.STDOUT)
+        result = subprocess.run(cmd, cwd=REPO, stdout=f, stderr=subprocess.STDOUT,
+                                creationflags=NO_WINDOW)
     if result.returncode:
         note(f"exit code {result.returncode}: {' '.join(cmd)}")
     return result.returncode
@@ -69,7 +71,7 @@ def save(job):
     for name in SAVED:
         if os.path.exists(os.path.join(REPO, name)):
             run(["git", "add", name])
-    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO).returncode == 0:
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO, creationflags=NO_WINDOW).returncode == 0:
         return
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M ET")
     title = "Intraday run" if job == "morning" else "Intraday flatten"

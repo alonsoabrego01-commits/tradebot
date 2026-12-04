@@ -16,6 +16,9 @@ Every POLL_SECONDS between START and the flatten time it does, per symbol in con
   4. When the Alpaca position is gone (stop, target, trailing stop, closed by hand): close the
      futures position (CLOSEPOSITION also cancels its working orders).
   5. At the flatten time (15:55 ET, or 5 minutes before an early close): close everything it opened.
+  6. Daily loss lockout: once the mirrored futures trades closed today have lost DAILY_LOSS_LIMIT
+     dollars or more (estimated from the Alpaca exit), no new futures trade is sent until tomorrow.
+     A trade already open keeps its stop and take-profit. Only covers the bot's trades, not manual ones.
 
 Run:  python ninja_bridge.py            (today's session, account from config.NINJA_ACCOUNT)
       python ninja_bridge.py --account Sim101 --once   (one pass, for testing)
@@ -44,6 +47,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "ninja_state.json")
 POLL_SECONDS = 3
 START = "09:25"
+DAILY_LOSS_LIMIT = float(os.getenv("NINJA_DAILY_LOSS_LIMIT") or 250)  # dollars; .env can lower or raise it
 _ids = itertools.count(int(time.time() * 1000) % 10**9)
 
 
@@ -162,6 +166,33 @@ def alpaca_trade(clients, symbol, day):
             "held": held, "single": len(entries) == 1}
 
 
+def alpaca_exit(clients, symbol, day, sign):
+    """Average price of today's filled Alpaca orders that closed the bot's position (opposite side)."""
+    since = intraday.et_time(day, "09:00").tz_convert("UTC").to_pydatetime()
+    exit_side = OrderSide.SELL if sign == 1 else OrderSide.BUY
+    fills = [(float(o.filled_qty), float(o.filled_avg_price)) for o in clients.trading.get_orders(GetOrdersRequest(
+        status=QueryOrderStatus.CLOSED, symbols=[symbol], after=since, limit=200))
+        if o.side == exit_side and float(o.filled_qty or 0) > 0 and o.filled_avg_price]
+    qty = sum(q for q, _ in fills)
+    return sum(q * p for q, p in fills) / qty if qty else None
+
+
+def record_result(clients, day, state, symbol, st, spec):
+    """Estimate the futures P&L of a finished mirrored trade and lock out new trades past the limit."""
+    exit_price = alpaca_exit(clients, symbol, day, st["sign"])
+    if exit_price is None:
+        log.warning(f"Ninja: {symbol} exit price not found on Alpaca; this trade is not counted toward the loss limit.")
+        return
+    pnl = st["sign"] * (exit_price - st["alpaca_entry"]) * webhook.per_etf_dollar(spec) * st["contracts"]
+    st["pnl"] = round(pnl, 2)
+    state["realized"] = round(state.get("realized", 0.0) + pnl, 2)
+    log.info(f"Ninja: {symbol} futures result about {pnl:+.0f} dollars; today's mirrored total {state['realized']:+.0f}.")
+    if state["realized"] <= -DAILY_LOSS_LIMIT and not state.get("locked"):
+        state["locked"] = True
+        log.warning(f"Ninja: LOCKED OUT for today: mirrored futures loss {state['realized']:+.0f} reached the "
+                    f"${DAILY_LOSS_LIMIT:.0f} daily limit. No new futures trades until tomorrow.")
+
+
 # --------------------------------------------------------------------------- the mirror
 
 def load_state(day):
@@ -192,6 +223,11 @@ def step(clients, account, day, state):
 
         if st["status"] == "waiting":
             if not trade or not trade["held"]:
+                continue
+            if state.get("locked") or state.get("realized", 0.0) <= -DAILY_LOSS_LIMIT:
+                log.warning(f"Ninja: {symbol} trade not mirrored: locked out for today (mirrored futures loss "
+                            f"{state.get('realized', 0.0):+.0f}, limit ${DAILY_LOSS_LIMIT:.0f}).")
+                st["status"] = "skipped"
                 continue
             if not ninja_running():  # an order file left in incoming would fire whenever NinjaTrader opens
                 if not st.get("warned"):
@@ -256,6 +292,7 @@ def step(clients, account, day, state):
                 send([f"CLOSEPOSITION;{account};{st['instrument']};;;;;;;;;;"])
                 st["status"] = "closed"
                 log.info(f"Ninja: {symbol} Alpaca trade is over; closed the {st['instrument']} position.")
+                record_result(clients, day, state, symbol, st, spec)
                 continue
             sign, tick = st["sign"], spec["tick"]
             new_stop = tick_round(trade["current_stop"] * st["ratio"], tick)
