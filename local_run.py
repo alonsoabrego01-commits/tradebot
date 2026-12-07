@@ -13,6 +13,7 @@ Output goes to local_run.log (not in git). Secrets come from .env as usual.
 import ctypes
 import datetime
 import os
+import re
 import subprocess
 import sys
 import time
@@ -47,6 +48,49 @@ def keep_awake():
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)  # CONTINUOUS | SYSTEM_REQUIRED
     except Exception as e:
         note(f"could not keep the computer awake: {e}")
+
+
+def fix_power():
+    """Plugged in: never sleep, never hibernate, lid does nothing, on every power plan. Something on
+    this laptop (the maker's performance software or an update) keeps putting it back to sleep
+    after 3 minutes, which made the 9:15/9:20 and 14:50 jobs start late."""
+    try:
+        plans = subprocess.run(["powercfg", "/list"], capture_output=True, text=True,
+                               creationflags=NO_WINDOW).stdout
+        for guid in re.findall(r"GUID: ([0-9a-f-]{36})", plans):
+            for sub, setting in (("SUB_SLEEP", "STANDBYIDLE"), ("SUB_SLEEP", "HIBERNATEIDLE"),
+                                 ("SUB_BUTTONS", "LIDACTION")):
+                subprocess.run(["powercfg", "/setacvalueindex", guid, sub, setting, "0"],
+                               capture_output=True, creationflags=NO_WINDOW)
+        subprocess.run(["powercfg", "/setactive", "SCHEME_CURRENT"], capture_output=True, creationflags=NO_WINDOW)
+    except Exception as e:
+        note(f"could not reset the power settings: {e}")
+
+
+def bridge_running():
+    """True if ninja_bridge.py is running, None if that can't be checked."""
+    try:
+        out = subprocess.run(["powershell", "-NoProfile", "-Command",
+                              "Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | "
+                              "ForEach-Object CommandLine"],
+                             capture_output=True, text=True, timeout=60, creationflags=NO_WINDOW)
+        if out.returncode:
+            return None
+        return "ninja_bridge.py" in out.stdout
+    except Exception:
+        return None
+
+
+def ensure_bridge():
+    """Start the NinjaTrader mirror if its 9:15 task didn't run (the task was skipped when the laptop
+    woke late). Never starts a second copy: if the check fails, it does nothing."""
+    running = bridge_running()
+    if running is None:
+        note("could not check whether ninja_bridge.py is running; not starting it.")
+    elif not running:
+        pythonw = sys.executable.replace("python.exe", "pythonw.exe")
+        subprocess.Popen([pythonw, "-W", "ignore", "ninja_bridge.py"], cwd=REPO, creationflags=NO_WINDOW)
+        note("ninja_bridge.py was not running; started it.")
 
 
 def take_lock(wait_minutes=120):
@@ -86,6 +130,9 @@ def main():
         sys.exit(f"usage: python local_run.py {'|'.join(JOBS)}")
     keep_awake()
     note(f"===== {job} job started (pid {os.getpid()}) =====")
+    fix_power()
+    if job == "morning":
+        ensure_bridge()
     if not take_lock():
         note(f"{job}: the other job still holds {LOCK} after 2 hours; giving up.")
         return
