@@ -1237,3 +1237,22 @@
 2026-12-07 12:05:05  INFO    QQQ ifvg: NO TRADE: no setup filled by 12:00 ET.
 2026-12-07 12:05:05  INFO    Intraday: no open intraday trade. Done for the day.
 2026-12-07 12:05:05  INFO    ===== Intraday models finished =====
+2026-12-08 09:20:09  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep) =====
+2026-12-08 09:20:09  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-08 09:20:09  INFO    Last 13 trades: win rate 77%, avg R +1.27, grades {'A': 3, 'B': 4, 'C': 6}, losses by class {'b': 2, 'c': 1}
+2026-12-08 09:35:05  INFO    QQQ: ignoring today's incomplete bar; using completed days only.
+2026-12-08 09:35:05  INFO    SPY: ignoring today's incomplete bar; using completed days only.
+2026-12-08 09:35:05  INFO    SPY sweep: premarket 722.29-725.32 | prior day 718.92-725.64
+2026-12-08 09:35:06  INFO    SPY sweep: LONG signal (swept the premarket low 722.29 to 722.09, 5-min close 723.95 back above it): market near 723.33, stop 722.04, 34 sh, risk $43.86. Target 727.20 (3R), one bracket.
+2026-12-08 09:35:06  INFO    SPY sweep: grade B (one borderline: Higher-timeframe (weekly) bias agrees with the trade direction).
+2026-12-08 09:35:06  INFO    SPY sweep: submitted LONG ladder of 1 bracket order(s), 34 sh.
+2026-12-08 09:35:48  INFO    SPY sweep: lot 1 filled, 34 sh at 723.73 (take-profit 727.20, stop 722.04).
+2026-12-08 09:35:51  WARNING Futures: too few Yahoo minutes for the MES=F/SPY ratio; using 10.0.
+2026-12-08 09:35:51  INFO    Futures (TradersPost not configured, not sent): {"ticker": "MES1!", "action": "buy", "quantity": 1, "orderType": "market", "price": 7237.25, "takeProfit": {"percent": 0.4795}, "stopLoss": {"type": "stop", "percent": 0.2335}, "message": "sweep long lot 1/1"}
+2026-12-08 09:35:51  INFO    Futures: SPY -> MES1! long 1 contract(s) near 7237.25 in lots 1, stop 0.2335% away, risk about $85.
+2026-12-08 10:03:06  INFO    SPY sweep: stop: closed 34 sh at 722.07.
+2026-12-08 10:03:06  INFO    Futures (TradersPost not configured, not sent): {"ticker": "MES1!", "action": "exit", "orderType": "market", "cancel": true, "message": "sweep: Stop hit"}
+2026-12-08 10:03:06  INFO    SPY: trade closed (Stop hit) at 722.07, P&L -56.44 (-0.98R, grade B). Journal updated.
+2026-12-08 12:05:05  INFO    QQQ ifvg: NO TRADE: no setup filled by 12:00 ET.
+2026-12-08 12:05:05  INFO    Intraday: no open intraday trade. Done for the day.
+2026-12-08 12:05:05  INFO    ===== Intraday models finished =====

@@ -530,3 +530,43 @@ Grades: A = all rules met, B = one borderline, C = a rule broken (or 2+ borderli
 
 **Grade:** A (all rules met)
 
+## #14 · 2026-12-08 · SPY · LONG · LOSS -0.98R · Grade B
+
+**Opened:** 2026-12-08 09:35 ET (NY AM)  
+**Closed:** 2026-12-08 10:02 ET (Stop hit)
+
+| Entry | Stop | Target | Exit | Points | R | P&L |
+|---|---|---|---|---|---|---|
+| 723.73 | 722.04 | 727.20 | 722.07 | -1.66 | -0.98R | -56.44 (34 sh) |
+
+- Exit: 34 sh at 722.07 (10:02, Stop)
+
+**Setup:** Liquidity sweep and reversal: price traded below the premarket low (722.29) at 09:35 (extreme 722.09), then a 5-min close 723.95 back above it at 09:35. Market entry, stop behind the sweep extreme, fixed target 3R away (3.87 per share). Order placed 09:35 ET.
+- Reclaim: on the sweep bar
+- Levels: premarket 722.29–725.32, prior day 718.92–725.64
+- Stop distance: 1.29 per share (0.18% of price)
+
+**Higher-timeframe bias:** bearish (weekly). The long goes against with it.
+
+**Market context:** trend downtrend (price -3.93% vs 50-day MA, 50-day MA -0.94% over 10 days) · volatility normal (daily ATR 2.08% of price) · news: 0 headline(s) in the prior 24h
+
+**Checklist:**
+- MET: Level in play at the open: premarket low 722.29
+- MET: Sweep: a 5-min bar traded below it at 09:35 (extreme 722.09)
+- MET: Reclaim: 5-min close 723.95 back above it within 3 bars (09:35)
+- MET: Entry signal between 09:35 and 11:30 ET
+- MET: One trade per day for this model
+- MET: Hard limit: max 100 shares and $50,000 per position (34 sh, $24,593); no margin
+- MET: Hard limit: daily loss under $250 (today +0.00)
+- MET: Hard limit: max 3 trades per day
+- MET: Hard limit: stop at entry (bracket order on every lot)
+- MET: No APPROVED lessons.md rule blocks the entry
+- BORDERLINE: Higher-timeframe (weekly) bias agrees with the trade direction
+- MET: Level reclaimed on the sweep bar itself
+- MET: Stop at least 0.08% of price from entry
+- MET: Entry signal by 10:45 ET
+
+**Grade:** B (one borderline: Higher-timeframe (weekly) bias agrees with the trade direction)
+
+**Post-mortem:** **(b) Weak/borderline setup.** Filter that would have kept me out: `skip_sweep_htf_not_aligned` (weekly bias not aligned with the trade direction).
+
