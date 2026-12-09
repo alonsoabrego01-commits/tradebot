@@ -2851,6 +2851,269 @@
       "r": -0.98,
       "loss_class": "b",
       "post_mortem": "**(b) Weak/borderline setup.** Filter that would have kept me out: `skip_sweep_htf_not_aligned` (weekly bias not aligned with the trade direction)."
+    },
+    {
+      "symbol": "QQQ",
+      "direction": "long",
+      "model": "ifvg",
+      "qty": 38,
+      "setup": "Inverse fair value gap with the order flow",
+      "entry_order_id": "3aca2e1a-c608-445a-bfd8-d1a113f63dfc",
+      "entry": 652.86,
+      "entry_time": "2026-12-09T11:21:27.005382-05:00",
+      "stop": 650.82,
+      "target": 655.21,
+      "stop_order_id": null,
+      "target_order_id": null,
+      "context": {
+        "session": "NY AM",
+        "direction": "long",
+        "signal_time": "10:45",
+        "signal_minute": 645,
+        "placed_at": "10:45 ET",
+        "news_count": 0,
+        "headlines": [],
+        "flow": "bullish",
+        "gap_low": 651.76,
+        "gap_high": 652.86,
+        "gap_time": "10:35",
+        "gap_age_bars": 2,
+        "inversion_close": 653.25,
+        "limit": 652.86,
+        "leg_extreme": 650.87,
+        "risk_ps": 2.04,
+        "planned_rr": 1.15,
+        "step": 2.35,
+        "single": false,
+        "risk_pct": 0.312,
+        "trend": "downtrend",
+        "volatility": "high",
+        "atr": 20.18,
+        "atr_pct": 3.09,
+        "price_vs_ma50_pct": -6.0,
+        "ma50_slope_pct": -2.14,
+        "htf_bias": "bearish"
+      },
+      "checklist": [
+        [
+          "Order flow bullish: the last break of structure was up",
+          "MET",
+          null
+        ],
+        [
+          "Bearish fair value gap 651.76-652.86 formed at 10:35, within 12 bars",
+          "MET",
+          null
+        ],
+        [
+          "Inverted: 5-min close 653.25 above it at 10:45",
+          "MET",
+          null
+        ],
+        [
+          "Setup completed between 10:00 and 12:00 ET",
+          "MET",
+          null
+        ],
+        [
+          "Limit entry at the retest of the gap (652.86), good for 45 minutes",
+          "MET",
+          null
+        ],
+        [
+          "One trade per day for this model",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: max 100 shares and $50,000 per position (38 sh, $24,809); no margin",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: daily loss under $250 (today +0.00)",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: max 3 trades per day",
+          "MET",
+          null
+        ],
+        [
+          "Hard limit: stop at entry (bracket order on every lot)",
+          "MET",
+          null
+        ],
+        [
+          "No APPROVED lessons.md rule blocks the entry",
+          "MET",
+          null
+        ],
+        [
+          "Higher-timeframe (weekly) bias agrees with the trade direction",
+          "BORDERLINE",
+          "ifvg_htf_not_aligned"
+        ],
+        [
+          "Gap formed within the last 30 minutes",
+          "MET",
+          "ifvg_old_gap"
+        ],
+        [
+          "Stop at least 0.08% of price from entry",
+          "MET",
+          "ifvg_tight_stop"
+        ],
+        [
+          "Stop at most 0.6% of price from entry",
+          "MET",
+          "ifvg_wide_stop"
+        ]
+      ],
+      "grade": "B",
+      "grade_reason": "one borderline: Higher-timeframe (weekly) bias agrees with the trade direction",
+      "adopted": false,
+      "lots": [
+        {
+          "k": 1,
+          "qty": 19,
+          "order_id": "3aca2e1a-c608-445a-bfd8-d1a113f63dfc",
+          "take": 655.21,
+          "stop": 650.82,
+          "state": "stop",
+          "tp_id": "be79d490-0371-49ac-8e5e-9fd530965f5b",
+          "stop_id": "8f02f802-b050-4fae-9f49-b0d8af3d4d10",
+          "fill": 652.86,
+          "filled_at": "2026-12-09T11:21:27.438539-05:00"
+        },
+        {
+          "k": 2,
+          "qty": 10,
+          "order_id": "d7dedcad-ec71-4831-9dae-cc94170a5d78",
+          "take": 657.56,
+          "stop": 650.82,
+          "state": "stop",
+          "tp_id": "e6a9e29f-36d9-41c5-903d-baae013f09db",
+          "stop_id": "6f9c6e01-b837-48b3-a32a-f032c029be5c",
+          "fill": 652.85,
+          "filled_at": "2026-12-09T11:21:27.046308-05:00"
+        },
+        {
+          "k": 3,
+          "qty": 5,
+          "order_id": "51406130-3093-4fe2-b7e8-dbc0a154a01b",
+          "take": 659.91,
+          "stop": 650.82,
+          "state": "stop",
+          "tp_id": "713afda5-ad7a-416d-bd9b-05e3a14a8464",
+          "stop_id": "558a1bac-c73d-41ed-a3c6-909eeb25afea",
+          "fill": 652.86,
+          "filled_at": "2026-12-09T11:21:27.417105-05:00"
+        },
+        {
+          "k": 4,
+          "qty": 2,
+          "order_id": "a6025eeb-19bd-4da5-a94b-d41744caa412",
+          "take": 662.26,
+          "stop": 650.82,
+          "state": "stop",
+          "tp_id": "4f978f36-2c82-455e-8209-6ee74a50010e",
+          "stop_id": "6c44ab48-c863-4032-95d8-ab4f99ebd862",
+          "fill": 652.85,
+          "filled_at": "2026-12-09T11:21:27.005382-05:00"
+        },
+        {
+          "k": 5,
+          "qty": 1,
+          "order_id": "9a5edfc7-8ba4-45cf-a4cb-505fbdc2f8bc",
+          "take": 664.61,
+          "stop": 650.82,
+          "state": "stop",
+          "tp_id": "b5c9dbdd-9f69-4c32-b42f-e35163f18e47",
+          "stop_id": "5c2f3bb4-4927-48bd-a9f4-d07bfb0985e9",
+          "fill": 652.86,
+          "filled_at": "2026-12-09T11:21:27.285895-05:00"
+        },
+        {
+          "k": 6,
+          "qty": 1,
+          "order_id": "43062c15-7da7-43f2-a9de-59f1be489fb8",
+          "take": 666.96,
+          "stop": 650.82,
+          "state": "stop",
+          "tp_id": "7baf8a21-5a4b-48a8-857c-504562a9465a",
+          "stop_id": "8c032b96-6319-48da-9049-80fc37a7821f",
+          "fill": 652.86,
+          "filled_at": "2026-12-09T11:21:27.227013-05:00"
+        }
+      ],
+      "base": 652.86,
+      "step": 2.35,
+      "partials": [
+        {
+          "qty": 19,
+          "price": 650.77,
+          "time": "2026-12-09T11:57:50.199306-05:00",
+          "reason": "Stop"
+        },
+        {
+          "qty": 10,
+          "price": 650.81,
+          "time": "2026-12-09T11:57:47.833498-05:00",
+          "reason": "Stop"
+        },
+        {
+          "qty": 5,
+          "price": 650.79,
+          "time": "2026-12-09T11:57:49.030114-05:00",
+          "reason": "Stop"
+        },
+        {
+          "qty": 2,
+          "price": 650.8,
+          "time": "2026-12-09T11:57:48.032421-05:00",
+          "reason": "Stop"
+        },
+        {
+          "qty": 1,
+          "price": 650.8,
+          "time": "2026-12-09T11:57:48.080812-05:00",
+          "reason": "Stop"
+        },
+        {
+          "qty": 1,
+          "price": 650.77,
+          "time": "2026-12-09T11:57:48.224742-05:00",
+          "reason": "Stop"
+        }
+      ],
+      "signal_start": "2026-12-09T10:45:00-05:00",
+      "expire": "2026-12-09T11:30:00-05:00",
+      "futures": {
+        "ticker": "MNQ1!",
+        "contracts": 2,
+        "lots": [
+          1,
+          1
+        ],
+        "price": 26847.25,
+        "stop_pct": 0.3125,
+        "risk": 336.19,
+        "sent": [
+          false,
+          false
+        ],
+        "closed": true
+      },
+      "exit": 650.79,
+      "exit_time": "2026-12-09T11:57:48.224742-05:00",
+      "exit_reason": "Stop hit",
+      "points": -2.07,
+      "pnl": -78.83,
+      "r": -1.02,
+      "loss_class": "b",
+      "post_mortem": "**(b) Weak/borderline setup.** Filter that would have kept me out: `skip_ifvg_htf_not_aligned` (weekly bias not aligned with the trade direction)."
     }
   ],
   "last_review_at": 0,
@@ -2865,14 +3128,15 @@
     "2026-11-25": 1,
     "2026-11-30": 1,
     "2026-12-02": 2,
-    "2026-12-08": 1
+    "2026-12-08": 1,
+    "2026-12-09": 1
   },
-  "last_scheduled_run": "2026-11-26",
+  "last_scheduled_run": "2026-12-09",
   "tenam_last_start": "2026-11-13",
   "tenam_trades_by_day": {
     "2026-11-10": 1
   },
-  "intraday_last_start": "2026-12-08",
+  "intraday_last_start": "2026-12-09",
   "intraday_trades_by_day": {
     "2026-11-17": {
       "sweep": 1,
@@ -2908,6 +3172,9 @@
     },
     "2026-12-08": {
       "sweep": 1
+    },
+    "2026-12-09": {
+      "ifvg": 1
     }
   }
 }

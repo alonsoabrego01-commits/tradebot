@@ -1256,3 +1256,69 @@
 2026-12-08 12:05:05  INFO    QQQ ifvg: NO TRADE: no setup filled by 12:00 ET.
 2026-12-08 12:05:05  INFO    Intraday: no open intraday trade. Done for the day.
 2026-12-08 12:05:05  INFO    ===== Intraday models finished =====
+2026-12-09 09:20:07  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep) =====
+2026-12-09 09:20:07  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-09 09:20:07  INFO    Last 14 trades: win rate 71%, avg R +1.11, grades {'A': 3, 'B': 5, 'C': 6}, losses by class {'b': 3, 'c': 1}
+2026-12-09 09:35:05  INFO    QQQ: ignoring today's incomplete bar; using completed days only.
+2026-12-09 09:35:05  INFO    SPY: ignoring today's incomplete bar; using completed days only.
+2026-12-09 09:35:05  INFO    SPY sweep: premarket 719.66-723.98 | prior day 719.36-725.82
+2026-12-09 09:35:05  INFO    SPY sweep: 09:35 no sweep and reclaim yet.
+2026-12-09 09:40:05  INFO    SPY sweep: 09:40 no sweep and reclaim yet.
+2026-12-09 09:45:05  INFO    SPY sweep: 09:45 no sweep and reclaim yet.
+2026-12-09 09:50:05  INFO    SPY sweep: 09:50 no sweep and reclaim yet.
+2026-12-09 09:55:05  INFO    SPY sweep: 09:55 no sweep and reclaim yet.
+2026-12-09 10:00:05  INFO    SPY sweep: 10:00 no sweep and reclaim yet.
+2026-12-09 10:05:05  INFO    SPY sweep: 10:05 no sweep and reclaim yet.
+2026-12-09 10:10:05  INFO    SPY sweep: 10:10 no sweep and reclaim yet.
+2026-12-09 10:15:05  INFO    SPY sweep: 10:15 no sweep and reclaim yet.
+2026-12-09 10:20:05  INFO    SPY sweep: 10:20 no sweep and reclaim yet.
+2026-12-09 10:25:05  INFO    SPY sweep: 10:25 no sweep and reclaim yet.
+2026-12-09 10:30:05  INFO    SPY sweep: 10:30 no sweep and reclaim yet.
+2026-12-09 10:35:05  INFO    SPY sweep: 10:35 no sweep and reclaim yet.
+2026-12-09 10:40:05  INFO    SPY sweep: 10:40 no sweep and reclaim yet.
+2026-12-09 10:45:06  INFO    QQQ ifvg: LONG signal (bullish order flow, 5-min close 653.25 above the bearish gap 651.76-652.86): limit 652.86, stop 650.82, 38 sh, risk $77.52. Scale-out every 2.35 (1.15R): 19 / 10 / 5 / 2 / 1 / 1 sh from 655.21.
+2026-12-09 10:45:06  INFO    QQQ ifvg: grade B (one borderline: Higher-timeframe (weekly) bias agrees with the trade direction).
+2026-12-09 10:45:08  INFO    QQQ ifvg: submitted LONG ladder of 6 bracket order(s), 38 sh.
+2026-12-09 10:45:08  INFO    QQQ ifvg: limit order(s) resting until 11:30 ET.
+2026-12-09 10:45:08  INFO    SPY sweep: 10:45 no sweep and reclaim yet.
+2026-12-09 10:50:06  INFO    SPY sweep: 10:50 no sweep and reclaim yet.
+2026-12-09 10:55:06  INFO    SPY sweep: 10:55 no sweep and reclaim yet.
+2026-12-09 11:00:08  INFO    SPY sweep: 11:00 no sweep and reclaim yet.
+2026-12-09 11:05:06  INFO    SPY sweep: 11:05 no sweep and reclaim yet.
+2026-12-09 11:10:06  INFO    SPY sweep: 11:10 no sweep and reclaim yet.
+2026-12-09 11:15:07  INFO    SPY sweep: 11:15 no sweep and reclaim yet.
+2026-12-09 11:20:07  INFO    SPY sweep: 11:20 no sweep and reclaim yet.
+2026-12-09 11:21:27  INFO    QQQ ifvg: lot 1 filled, 19 sh at 652.86 (take-profit 655.21, stop 650.82).
+2026-12-09 11:21:27  INFO    QQQ ifvg: lot 2 filled, 10 sh at 652.85 (take-profit 657.56, stop 650.82).
+2026-12-09 11:21:28  INFO    QQQ ifvg: lot 3 filled, 5 sh at 652.86 (take-profit 659.91, stop 650.82).
+2026-12-09 11:21:28  INFO    QQQ ifvg: lot 4 filled, 2 sh at 652.85 (take-profit 662.26, stop 650.82).
+2026-12-09 11:21:28  INFO    QQQ ifvg: lot 5 filled, 1 sh at 652.86 (take-profit 664.61, stop 650.82).
+2026-12-09 11:21:28  INFO    QQQ ifvg: lot 6 filled, 1 sh at 652.86 (take-profit 666.96, stop 650.82).
+2026-12-09 11:21:31  INFO    Futures (TradersPost not configured, not sent): {"ticker": "MNQ1!", "action": "buy", "quantity": 1, "orderType": "market", "price": 26847.25, "takeProfit": {"percent": 0.36}, "stopLoss": {"type": "stop", "percent": 0.3125}, "message": "ifvg long lot 1/2"}
+2026-12-09 11:21:31  INFO    Futures (TradersPost not configured, not sent): {"ticker": "MNQ1!", "action": "add", "quantity": 1, "orderType": "market", "price": 26847.25, "takeProfit": {"percent": 0.7199}, "stopLoss": {"type": "stop", "percent": 0.3125}, "message": "ifvg long lot 2/2"}
+2026-12-09 11:21:31  INFO    Futures: QQQ -> MNQ1! long 2 contract(s) near 26847.25 in lots 1 / 1, stop 0.3125% away, risk about $336.
+2026-12-09 11:25:07  INFO    SPY sweep: 11:25 no sweep and reclaim yet.
+2026-12-09 11:30:11  INFO    SPY sweep: NO TRADE: no level swept and reclaimed between 09:35 and 11:30.
+2026-12-09 11:58:02  INFO    QQQ ifvg: stop: closed 19 sh at 650.77.
+2026-12-09 11:58:02  INFO    QQQ ifvg: stop: closed 10 sh at 650.81.
+2026-12-09 11:58:02  INFO    QQQ ifvg: stop: closed 5 sh at 650.79.
+2026-12-09 11:58:03  INFO    QQQ ifvg: stop: closed 2 sh at 650.80.
+2026-12-09 11:58:03  INFO    QQQ ifvg: stop: closed 1 sh at 650.80.
+2026-12-09 11:58:03  INFO    QQQ ifvg: stop: closed 1 sh at 650.77.
+2026-12-09 11:58:03  INFO    Futures (TradersPost not configured, not sent): {"ticker": "MNQ1!", "action": "exit", "orderType": "market", "cancel": true, "message": "ifvg: Stop hit"}
+2026-12-09 11:58:03  INFO    QQQ: trade closed (Stop hit) at 650.79, P&L -78.83 (-1.02R, grade B). Journal updated.
+2026-12-09 11:58:03  INFO    Intraday: no open intraday trade. Done for the day.
+2026-12-09 11:58:03  INFO    ===== Intraday models finished =====
+2026-12-09 11:58:08  INFO    ===== Run started (AAPL 20/50 MA) =====
+2026-12-09 11:58:08  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-09 11:58:08  INFO    Last 15 trades: win rate 67%, avg R +0.96, grades {'A': 3, 'B': 6, 'C': 6}, losses by class {'b': 4, 'c': 1}
+2026-12-09 11:58:08  INFO    Account PA3LHFO6L: cash 50,981.99, equity 50,981.99 (today -78.81), shares held: AAPL 0
+2026-12-09 11:58:08  INFO    --- AAPL ---
+2026-12-09 11:58:09  INFO    AAPL: ignoring today's incomplete bar; using completed days only.
+2026-12-09 11:58:09  INFO    AAPL: today: NY AM, trend uptrend, weekly bias bullish, volatility normal (ATR 2.13%), 5 headline(s). Active rules applying: none
+2026-12-09 11:58:09  INFO    Latest close: 2026-12-08 at 354.05
+2026-12-09 11:58:09  INFO    20-day MA: 351.48 -> 351.67
+2026-12-09 11:58:09  INFO    50-day MA: 344.69 -> 345.01
+2026-12-09 11:58:09  INFO    AAPL: no crossover. Nothing to do.
+2026-12-09 11:58:09  INFO    Account PA3LHFO6L: cash 50,981.99, equity 50,981.99 (today -78.81), shares held: AAPL 0
+2026-12-09 11:58:09  INFO    ===== Run finished =====

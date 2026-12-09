@@ -570,3 +570,48 @@ Grades: A = all rules met, B = one borderline, C = a rule broken (or 2+ borderli
 
 **Post-mortem:** **(b) Weak/borderline setup.** Filter that would have kept me out: `skip_sweep_htf_not_aligned` (weekly bias not aligned with the trade direction).
 
+## #15 · 2026-12-09 · QQQ · LONG · LOSS -1.02R · Grade B
+
+**Opened:** 2026-12-09 11:21 ET (NY AM)  
+**Closed:** 2026-12-09 11:57 ET (Stop hit)
+
+| Entry | Stop | First step | Avg exit | Points | R | P&L |
+|---|---|---|---|---|---|---|
+| 652.86 | 650.82 | 655.21 | 650.79 | -2.07 | -1.02R | -78.83 (38 sh) |
+
+- Exit: 19 sh at 650.77 (11:57, Stop)
+- Exit: 10 sh at 650.81 (11:57, Stop)
+- Exit: 5 sh at 650.79 (11:57, Stop)
+- Exit: 2 sh at 650.80 (11:57, Stop)
+- Exit: 1 sh at 650.80 (11:57, Stop)
+- Exit: 1 sh at 650.77 (11:57, Stop)
+
+**Setup:** Inverse fair value gap with the order flow: order flow bullish (last break of structure), then a 5-min close 653.25 above the bearish fair value gap 651.76–652.86 (formed 10:35) at 10:45. Limit at the retest of the gap (652.86), stop beyond the leg's extreme (650.87), scaling out every 2.35 (first step 1.15R). Order placed 10:45 ET.
+- Gap age when inverted: 2 five-minute bar(s)
+- Stop distance: 2.04 per share (0.31% of price)
+
+**Higher-timeframe bias:** bearish (weekly). The long goes against with it.
+
+**Market context:** trend downtrend (price -6.00% vs 50-day MA, 50-day MA -2.14% over 10 days) · volatility high (daily ATR 3.09% of price) · news: 0 headline(s) in the prior 24h
+
+**Checklist:**
+- MET: Order flow bullish: the last break of structure was up
+- MET: Bearish fair value gap 651.76-652.86 formed at 10:35, within 12 bars
+- MET: Inverted: 5-min close 653.25 above it at 10:45
+- MET: Setup completed between 10:00 and 12:00 ET
+- MET: Limit entry at the retest of the gap (652.86), good for 45 minutes
+- MET: One trade per day for this model
+- MET: Hard limit: max 100 shares and $50,000 per position (38 sh, $24,809); no margin
+- MET: Hard limit: daily loss under $250 (today +0.00)
+- MET: Hard limit: max 3 trades per day
+- MET: Hard limit: stop at entry (bracket order on every lot)
+- MET: No APPROVED lessons.md rule blocks the entry
+- BORDERLINE: Higher-timeframe (weekly) bias agrees with the trade direction
+- MET: Gap formed within the last 30 minutes
+- MET: Stop at least 0.08% of price from entry
+- MET: Stop at most 0.6% of price from entry
+
+**Grade:** B (one borderline: Higher-timeframe (weekly) bias agrees with the trade direction)
+
+**Post-mortem:** **(b) Weak/borderline setup.** Filter that would have kept me out: `skip_ifvg_htf_not_aligned` (weekly bias not aligned with the trade direction).
+
