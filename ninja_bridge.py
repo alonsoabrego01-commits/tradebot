@@ -117,6 +117,56 @@ def ninja_running():
         return True
 
 
+NINJA_EXE = r"C:\Program Files\NinjaTrader 8\bin\NinjaTrader.exe"
+
+
+def connection_state():
+    """'CONNECTED' / 'DISCONNECTED' / ... from the connection files NinjaTrader writes to outgoing
+    (e.g. 'Simulation.txt'), only if written today; None if there is none."""
+    today = pd.Timestamp.now().normalize()
+    states = []
+    for path in glob.glob(os.path.join(ninja_dir(), "outgoing", "*.txt")):
+        name = os.path.basename(path)
+        if "_" in name or pd.Timestamp.fromtimestamp(os.path.getmtime(path)) < today:
+            continue  # order/position files have '_' in the name
+        try:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                states.append(f.read().strip().upper())
+        except OSError:
+            pass
+    return "CONNECTED" if "CONNECTED" in states else (states[0] if states else None)
+
+
+def open_ninja(wait_minutes=10):
+    """Start NinjaTrader if it isn't running (e.g. after a Windows Update restart) and wait for a
+    connection. Order files left in 'incoming' would fire the moment it opens, so they are removed
+    first. If NinjaTrader asks for a password, it waits there; the log says so."""
+    if ninja_running():
+        return
+    incoming = os.path.join(ninja_dir(), "incoming")
+    for path in glob.glob(os.path.join(incoming, "*.txt")):
+        try:
+            os.remove(path)
+            log.warning(f"Ninja: removed an old order file before opening NinjaTrader: {os.path.basename(path)}")
+        except OSError as e:
+            log.error(f"Ninja: could not remove old order file {path} ({e}); not opening NinjaTrader.")
+            return
+    if not os.path.exists(NINJA_EXE):
+        log.error(f"Ninja: {NINJA_EXE} not found; open NinjaTrader yourself.")
+        return
+    import subprocess
+    subprocess.Popen([NINJA_EXE], cwd=os.path.dirname(NINJA_EXE))
+    log.info("Ninja: NinjaTrader was not running; opened it. Waiting for it to connect.")
+    deadline = time.time() + wait_minutes * 60
+    while time.time() < deadline:
+        if connection_state() == "CONNECTED":
+            log.info("Ninja: NinjaTrader is open and connected.")
+            return
+        time.sleep(10)
+    log.error(f"Ninja: NinjaTrader opened but is not connected after {wait_minutes} minutes "
+              f"(state {connection_state()}). It may be waiting for a login; log in on the laptop.")
+
+
 def tick_round(price, tick):
     return round(round(price / tick) * tick, 2)
 
@@ -328,6 +378,8 @@ def main():
     clients = bot.Clients()  # also loads .env
     args.account = args.account or os.getenv("NINJA_ACCOUNT") or config.NINJA_ACCOUNT
     keep_awake()
+    if not args.once:
+        open_ninja()
     if not ninja_running():
         log.error("Ninja: NinjaTrader is not running; open it, log in and turn on AT Interface. Waiting for it.")
     now = bot.now_et()
