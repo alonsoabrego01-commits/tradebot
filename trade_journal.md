@@ -615,3 +615,84 @@ Grades: A = all rules met, B = one borderline, C = a rule broken (or 2+ borderli
 
 **Post-mortem:** **(b) Weak/borderline setup.** Filter that would have kept me out: `skip_ifvg_htf_not_aligned` (weekly bias not aligned with the trade direction).
 
+## #16 · 2026-12-10 · SPY · SHORT · LOSS -1.05R · Grade A
+
+**Opened:** 2026-12-10 09:40 ET (NY AM)  
+**Closed:** 2026-12-10 09:40 ET (Stop hit)
+
+| Entry | Stop | Target | Exit | Points | R | P&L |
+|---|---|---|---|---|---|---|
+| 723.73 | 724.48 | 721.52 | 724.52 | -0.79 | -1.05R | -26.86 (34 sh) |
+
+- Exit: 34 sh at 724.52 (09:40, Stop)
+
+**Setup:** Liquidity sweep and reversal: price traded above the premarket high (724.00) at 09:40 (extreme 724.43), then a 5-min close 723.44 back below it at 09:40. Market entry, stop behind the sweep extreme, fixed target 3R away (2.22 per share). Order placed 09:40 ET.
+- Reclaim: on the sweep bar
+- Levels: premarket 716.96–724.0, prior day 714.55–727.64
+- Stop distance: 0.74 per share (0.10% of price)
+
+**Higher-timeframe bias:** bearish (weekly). The short agrees with it.
+
+**Market context:** trend downtrend (price -3.67% vs 50-day MA, 50-day MA -0.96% over 10 days) · volatility normal (daily ATR 2.06% of price) · news: 0 headline(s) in the prior 24h
+
+**Checklist:**
+- MET: Level in play at the open: premarket high 724.00
+- MET: Sweep: a 5-min bar traded above it at 09:40 (extreme 724.43)
+- MET: Reclaim: 5-min close 723.44 back below it within 3 bars (09:40)
+- MET: Entry signal between 09:35 and 11:30 ET
+- MET: One trade per day for this model
+- MET: Hard limit: max 100 shares and $50,000 per position (34 sh, $24,607); no margin
+- MET: Hard limit: daily loss under $250 (today +0.00)
+- MET: Hard limit: max 3 trades per day
+- MET: Hard limit: stop at entry (bracket order on every lot)
+- MET: No APPROVED lessons.md rule blocks the entry
+- MET: Higher-timeframe (weekly) bias agrees with the trade direction
+- MET: Level reclaimed on the sweep bar itself
+- MET: Stop at least 0.08% of price from entry
+- MET: Entry signal by 10:45 ET
+
+**Grade:** A (all rules met)
+
+**Post-mortem:** **(c) Valid setup, normal loss.** No change needed.
+
+## #17 · 2026-12-10 · QQQ · SHORT · WIN +0.09R · Grade C
+
+**Opened:** 2026-12-10 10:29 ET (NY AM)  
+**Closed:** 2026-12-10 10:43 ET (Breakeven stop after step 1)
+
+| Entry | Stop | First step | Avg exit | Points | R | P&L |
+|---|---|---|---|---|---|---|
+| 645.37 | 657.48 | 643.00 | 644.25 | +1.12 | +0.09R | +11.24 (10 sh) |
+
+- Exit: 5 sh at 642.96 (10:31, Step 1)
+- Exit: 3 sh at 645.54 (10:43, Stop)
+- Exit: 1 sh at 645.51 (10:43, Stop)
+- Exit: 1 sh at 645.53 (10:43, Stop)
+
+**Setup:** Inverse fair value gap with the order flow: order flow bearish (last break of structure), then a 5-min close 643.82 below the bullish fair value gap 645.32–646.56 (formed 09:35) at 10:25. Limit at the retest of the gap (645.32), stop beyond the leg's extreme (657.43), scaling out every 2.32 (first step 0.19R). Order placed 10:25 ET.
+- Gap age when inverted: 10 five-minute bar(s)
+- Stop distance: 12.16 per share (1.88% of price)
+
+**Higher-timeframe bias:** bearish (weekly). The short agrees with it.
+
+**Market context:** trend downtrend (price -6.86% vs 50-day MA, 50-day MA -2.20% over 10 days) · volatility high (daily ATR 3.17% of price) · news: 0 headline(s) in the prior 24h
+
+**Checklist:**
+- MET: Order flow bearish: the last break of structure was down
+- MET: Bullish fair value gap 645.32-646.56 formed at 09:35, within 12 bars
+- MET: Inverted: 5-min close 643.82 below it at 10:25
+- MET: Setup completed between 10:00 and 12:00 ET
+- MET: Limit entry at the retest of the gap (645.32), good for 45 minutes
+- MET: One trade per day for this model
+- MET: Hard limit: max 100 shares and $50,000 per position (10 sh, $6,453); no margin
+- MET: Hard limit: daily loss under $250 (today -26.86)
+- MET: Hard limit: max 3 trades per day
+- MET: Hard limit: stop at entry (bracket order on every lot)
+- MET: No APPROVED lessons.md rule blocks the entry
+- MET: Higher-timeframe (weekly) bias agrees with the trade direction
+- BORDERLINE: Gap formed within the last 30 minutes
+- MET: Stop at least 0.08% of price from entry
+- BORDERLINE: Stop at most 0.6% of price from entry
+
+**Grade:** C (2 borderline: Gap formed within the last 30 minutes; Stop at most 0.6% of price from entry)
+
