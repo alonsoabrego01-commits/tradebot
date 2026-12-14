@@ -781,3 +781,43 @@ Grades: A = all rules met, B = one borderline, C = a rule broken (or 2+ borderli
 
 **Post-mortem:** **(c) Valid setup, normal loss.** No change needed.
 
+## #20 · 2026-12-14 · SPY · SHORT · LOSS -1.43R · Grade C
+
+**Opened:** 2026-12-14 09:45 ET (NY AM)  
+**Closed:** 2026-12-14 09:45 ET (Stop hit)
+
+| Entry | Stop | Target | Exit | Points | R | P&L |
+|---|---|---|---|---|---|---|
+| 710.87 | 710.94 | 709.50 | 710.97 | -0.10 | -1.43R | -3.50 (35 sh) |
+
+- Exit: 35 sh at 710.97 (09:45, Stop)
+
+**Setup:** Liquidity sweep and reversal: price traded above the premarket high (710.38) at 09:40 (extreme 710.80), then a 5-min close 710.21 back below it at 09:45. Market entry, stop behind the sweep extreme, fixed target 3R away (1.08 per share). Order placed 09:45 ET.
+- Reclaim: 1 bar(s) after the sweep
+- Levels: premarket 706.08–710.38, prior day 701.79–711.43
+- Stop distance: 0.36 per share (0.05% of price)
+
+**Higher-timeframe bias:** bearish (weekly). The short agrees with it.
+
+**Market context:** trend downtrend (price -5.12% vs 50-day MA, 50-day MA -1.09% over 10 days) · volatility normal (daily ATR 1.87% of price) · news: 0 headline(s) in the prior 24h
+
+**Checklist:**
+- MET: Level in play at the open: premarket high 710.38
+- MET: Sweep: a 5-min bar traded above it at 09:40 (extreme 710.80)
+- MET: Reclaim: 5-min close 710.21 back below it within 3 bars (09:45)
+- MET: Entry signal between 09:35 and 11:30 ET
+- MET: One trade per day for this model
+- MET: Hard limit: max 100 shares and $50,000 per position (35 sh, $24,870); no margin
+- MET: Hard limit: daily loss under $250 (today +0.00)
+- MET: Hard limit: max 3 trades per day
+- MET: Hard limit: stop at entry (bracket order on every lot)
+- MET: No APPROVED lessons.md rule blocks the entry
+- MET: Higher-timeframe (weekly) bias agrees with the trade direction
+- BORDERLINE: Level reclaimed on the sweep bar itself
+- BORDERLINE: Stop at least 0.08% of price from entry
+- MET: Entry signal by 10:45 ET
+
+**Grade:** C (2 borderline: Level reclaimed on the sweep bar itself; Stop at least 0.08% of price from entry)
+
+**Post-mortem:** **(b) Weak/borderline setup.** Filter that would have kept me out: `skip_sweep_slow_reclaim` (level reclaimed one or two bars after the sweep, not on the sweep bar), `skip_sweep_tight_stop` (stop under 0.08% of price from entry).
+

@@ -1426,3 +1426,24 @@
 2026-12-11 10:13:49  INFO    AAPL: no crossover. Nothing to do.
 2026-12-11 10:13:49  INFO    Account PA3LHFO6L: cash 50,814.83, equity 50,814.83 (today -150.32), shares held: AAPL 0
 2026-12-11 10:13:49  INFO    ===== Run finished =====
+2026-12-14 09:20:07  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep) =====
+2026-12-14 09:20:07  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-14 09:20:07  INFO    Last 19 trades: win rate 58%, avg R +0.60, grades {'A': 5, 'B': 7, 'C': 7}, losses by class {'b': 5, 'c': 3}
+2026-12-14 09:35:05  INFO    QQQ: ignoring today's incomplete bar; using completed days only.
+2026-12-14 09:35:05  INFO    SPY: ignoring today's incomplete bar; using completed days only.
+2026-12-14 09:35:08  INFO    SPY sweep: premarket 706.08-710.38 | prior day 701.79-711.43
+2026-12-14 09:35:08  INFO    SPY sweep: 09:35 no sweep and reclaim yet.
+2026-12-14 09:40:08  INFO    SPY sweep: 09:40 no sweep and reclaim yet.
+2026-12-14 09:45:10  INFO    SPY sweep: SHORT signal (swept the premarket high 710.38 to 710.80, 5-min close 710.21 back below it): market near 710.58, stop 710.94, 35 sh, risk $12.60. Target 709.50 (3R), one bracket.
+2026-12-14 09:45:10  INFO    SPY sweep: grade C (2 borderline: Level reclaimed on the sweep bar itself; Stop at least 0.08% of price from entry).
+2026-12-14 09:45:11  INFO    SPY sweep: submitted SHORT ladder of 1 bracket order(s), 35 sh.
+2026-12-14 09:45:34  INFO    SPY sweep: lot 1 filled, 35 sh at 710.87 (take-profit 709.50, stop 710.94).
+2026-12-14 09:45:40  INFO    Futures (TradersPost not configured, not sent): {"ticker": "MES1!", "action": "sell", "quantity": 10, "orderType": "market", "price": 7186.75, "takeProfit": {"percent": 0.1927}, "stopLoss": {"type": "stop", "percent": 0.0098}, "message": "sweep short lot 1/1"}
+2026-12-14 09:45:40  INFO    Futures: SPY -> MES1! short 10 contract(s) near 7186.75 in lots 10, stop 0.0098% away, risk about $35.
+2026-12-14 09:46:00  INFO    SPY sweep: stop: closed 35 sh at 710.97.
+2026-12-14 09:46:00  INFO    Futures (TradersPost not configured, not sent): {"ticker": "MES1!", "action": "exit", "orderType": "market", "cancel": true, "message": "sweep: Stop hit"}
+2026-12-14 09:46:00  INFO    SPY: trade closed (Stop hit) at 710.97, P&L -3.50 (-1.43R, grade C). Journal updated.
+2026-12-14 09:46:00  INFO    Wrote review of 20 trades to lessons.md (0 proposed rule(s)).
+2026-12-14 12:55:44  INFO    QQQ ifvg: NO TRADE: no setup filled by 12:00 ET.
+2026-12-14 12:55:45  INFO    Intraday: no open intraday trade. Done for the day.
+2026-12-14 12:55:45  INFO    ===== Intraday models finished =====
