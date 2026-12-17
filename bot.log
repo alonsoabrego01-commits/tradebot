@@ -1447,3 +1447,143 @@
 2026-12-14 12:55:44  INFO    QQQ ifvg: NO TRADE: no setup filled by 12:00 ET.
 2026-12-14 12:55:45  INFO    Intraday: no open intraday trade. Done for the day.
 2026-12-14 12:55:45  INFO    ===== Intraday models finished =====
+2026-12-17 09:36:17  INFO    ===== Run started (AAPL 20/50 MA) =====
+2026-12-17 09:36:17  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-17 09:36:17  INFO    Last 20 trades: win rate 55%, avg R +0.50, grades {'A': 5, 'B': 7, 'C': 8}, losses by class {'b': 6, 'c': 3}
+2026-12-17 09:36:17  INFO    Account PA3LHFO6L: cash 50,809.49, equity 50,809.49 (today +0.00), shares held: AAPL 0
+2026-12-17 09:36:17  INFO    --- AAPL ---
+2026-12-17 09:36:17  INFO    AAPL: ignoring today's incomplete bar; using completed days only.
+2026-12-17 09:36:18  INFO    AAPL: today: NY AM, trend sideways, weekly bias bearish, volatility normal (ATR 1.95%), 2 headline(s). Active rules applying: none
+2026-12-17 09:36:18  INFO    Latest close: 2026-12-16 at 326.57
+2026-12-17 09:36:18  INFO    20-day MA: 347.92 -> 346.66
+2026-12-17 09:36:18  INFO    50-day MA: 345.70 -> 345.57
+2026-12-17 09:36:18  INFO    AAPL: no crossover. Nothing to do.
+2026-12-17 09:36:18  INFO    Account PA3LHFO6L: cash 50,809.49, equity 50,809.49 (today +0.00), shares held: AAPL 0
+2026-12-17 09:36:18  INFO    ===== Run finished =====
+2026-12-17 09:36:22  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep) =====
+2026-12-17 09:36:23  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-17 09:36:23  INFO    Last 20 trades: win rate 55%, avg R +0.50, grades {'A': 5, 'B': 7, 'C': 8}, losses by class {'b': 6, 'c': 3}
+2026-12-17 09:36:23  INFO    QQQ: ignoring today's incomplete bar; using completed days only.
+2026-12-17 09:36:23  INFO    SPY: ignoring today's incomplete bar; using completed days only.
+2026-12-17 09:36:24  INFO    SPY sweep: premarket 702.34-705.73 | prior day 687.76-698.62
+2026-12-17 09:36:24  INFO    SPY sweep: 09:36 no sweep and reclaim yet.
+2026-12-17 09:40:05  INFO    SPY sweep: 09:40 no sweep and reclaim yet.
+2026-12-17 09:45:05  INFO    SPY sweep: 09:45 no sweep and reclaim yet.
+2026-12-17 09:50:05  INFO    SPY sweep: 09:50 no sweep and reclaim yet.
+2026-12-17 09:55:08  INFO    SPY sweep: 09:55 no sweep and reclaim yet.
+2026-12-17 10:00:05  INFO    SPY sweep: 10:00 no sweep and reclaim yet.
+2026-12-17 10:05:05  INFO    SPY sweep: 10:05 no sweep and reclaim yet.
+2026-12-17 10:10:05  INFO    SPY sweep: 10:10 no sweep and reclaim yet.
+2026-12-17 10:15:05  INFO    SPY sweep: 10:15 no sweep and reclaim yet.
+2026-12-17 10:20:05  INFO    SPY sweep: 10:20 no sweep and reclaim yet.
+2026-12-17 10:25:05  INFO    SPY sweep: 10:25 no sweep and reclaim yet.
+2026-12-17 10:30:05  INFO    SPY sweep: 10:30 no sweep and reclaim yet.
+2026-12-17 10:35:05  INFO    SPY sweep: 10:35 no sweep and reclaim yet.
+2026-12-17 10:40:05  INFO    SPY sweep: 10:40 no sweep and reclaim yet.
+2026-12-17 10:45:05  INFO    SPY sweep: 10:45 no sweep and reclaim yet.
+2026-12-17 12:41:19  INFO    QQQ ifvg: NO TRADE: no setup filled by 12:00 ET.
+2026-12-17 12:41:19  WARNING SPY: consolidated bars unavailable (HTTPSConnectionPool(host='data.alpaca.markets', port=443): Max retries exceeded with url: /v2/stocks/bars?start=2026-12-17T14%3A30%3A00%2B00%3A00&end=2026-12-17T17%3A25%3A00%2B00%3A00&timeframe=1Min&adjustment=raw&feed=sip&symbols=SPY&limit=10000 (Caused by NameResolutionError("HTTPSConnection(host='data.alpaca.markets', port=443): Failed to resolve 'data.alpaca.markets' ([Errno 11001] getaddrinfo failed)"))); using IEX only.
+2026-12-17 12:41:19  ERROR   SPY sweep: check failed; trying again on the next bar
+Traceback (most recent call last):
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 983, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='data.alpaca.markets', port=443): Failed to resolve 'data.alpaca.markets' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='data.alpaca.markets', port=443): Max retries exceeded with url: /v2/stocks/bars?start=2026-12-17T14%3A30%3A00%2B00%3A00&end=2026-12-17T17%3A41%3A19.420131%2B00%3A00&timeframe=1Min&adjustment=raw&feed=iex&symbols=SPY&limit=10000 (Caused by NameResolutionError("HTTPSConnection(host='data.alpaca.markets', port=443): Failed to resolve 'data.alpaca.markets' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\alons\OneDrive\Desktop\tradebot\intraday.py", line 1091, in run_live
+    if check(clients, key, day, daily[key], args.dry_run, cache):
+       ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alons\OneDrive\Desktop\tradebot\intraday.py", line 972, in check_model
+    m1 = live_minutes(clients, symbol, day, now)
+  File "C:\Users\alons\OneDrive\Desktop\tradebot\intraday.py", line 396, in live_minutes
+    parts.append(fetch_minutes(clients, symbol, max(start, split), now, DataFeed.IEX))
+                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alons\OneDrive\Desktop\tradebot\intraday.py", line 373, in fetch_minutes
+    df = clients.data.get_stock_bars(StockBarsRequest(
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+        symbol_or_symbols=symbol, timeframe=TimeFrame.Minute, feed=feed, adjustment=Adjustment.RAW,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        start=start.tz_convert("UTC").to_pydatetime(), end=end.tz_convert("UTC").to_pydatetime(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )).df
+    ^^
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\alpaca\data\historical\stock.py", line 87, in get_stock_bars
+    raw_bars = self._get_marketdata(
+        path="/stocks/bars",
+        params=request_params.to_request_fields(),
+        page_size=10_000,
+    )
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\alpaca\common\rest.py", line 393, in _get_marketdata
+    response = self.get(path=path, data=params)
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\alpaca\common\rest.py", line 225, in get
+    return self._request("GET", path, data, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\alpaca\common\rest.py", line 131, in _request
+    return self._one_request(method, url, opts, retry)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\alpaca\common\rest.py", line 195, in _one_request
+    response = self._session.request(method, url, **opts)
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\alons\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='data.alpaca.markets', port=443): Max retries exceeded with url: /v2/stocks/bars?start=2026-12-17T14%3A30%3A00%2B00%3A00&end=2026-12-17T17%3A41%3A19.420131%2B00%3A00&timeframe=1Min&adjustment=raw&feed=iex&symbols=SPY&limit=10000 (Caused by NameResolutionError("HTTPSConnection(host='data.alpaca.markets', port=443): Failed to resolve 'data.alpaca.markets' ([Errno 11001] getaddrinfo failed)"))
+2026-12-17 13:06:29  INFO    SPY sweep: NO TRADE: no level swept and reclaimed between 09:35 and 11:30.
+2026-12-17 13:06:29  INFO    Intraday: no open intraday trade. Done for the day.
+2026-12-17 13:06:29  INFO    ===== Intraday models finished =====
