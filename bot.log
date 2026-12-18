@@ -1587,3 +1587,36 @@ requests.exceptions.ConnectionError: HTTPSConnectionPool(host='data.alpaca.marke
 2026-12-17 13:06:29  INFO    SPY sweep: NO TRADE: no level swept and reclaimed between 09:35 and 11:30.
 2026-12-17 13:06:29  INFO    Intraday: no open intraday trade. Done for the day.
 2026-12-17 13:06:29  INFO    ===== Intraday models finished =====
+2026-12-18 09:20:06  INFO    ===== Intraday models started (QQQ ifvg, SPY sweep) =====
+2026-12-18 09:20:06  INFO    Active rules (APPROVED in lessons.md): none
+2026-12-18 09:20:06  INFO    Last 20 trades: win rate 55%, avg R +0.50, grades {'A': 5, 'B': 7, 'C': 8}, losses by class {'b': 6, 'c': 3}
+2026-12-18 09:35:05  INFO    QQQ: ignoring today's incomplete bar; using completed days only.
+2026-12-18 09:35:05  INFO    SPY: ignoring today's incomplete bar; using completed days only.
+2026-12-18 09:35:05  INFO    SPY sweep: premarket 713.31-716.04 | prior day 704.86-719.87
+2026-12-18 09:35:05  INFO    SPY sweep: 09:35 no sweep and reclaim yet.
+2026-12-18 09:40:05  INFO    SPY sweep: 09:40 no sweep and reclaim yet.
+2026-12-18 09:45:05  INFO    SPY sweep: 09:45 no sweep and reclaim yet.
+2026-12-18 09:50:05  INFO    SPY sweep: 09:50 no sweep and reclaim yet.
+2026-12-18 09:55:05  INFO    SPY sweep: 09:55 no sweep and reclaim yet.
+2026-12-18 10:00:05  INFO    SPY sweep: 10:00 no sweep and reclaim yet.
+2026-12-18 10:05:05  INFO    SPY sweep: 10:05 no sweep and reclaim yet.
+2026-12-18 10:10:05  INFO    SPY sweep: 10:10 no sweep and reclaim yet.
+2026-12-18 10:15:05  INFO    SPY sweep: 10:15 no sweep and reclaim yet.
+2026-12-18 10:20:05  INFO    SPY sweep: 10:20 no sweep and reclaim yet.
+2026-12-18 10:25:05  INFO    SPY sweep: 10:25 no sweep and reclaim yet.
+2026-12-18 10:30:05  INFO    SPY sweep: 10:30 no sweep and reclaim yet.
+2026-12-18 10:35:05  INFO    SPY sweep: 10:35 no sweep and reclaim yet.
+2026-12-18 10:40:05  INFO    SPY sweep: 10:40 no sweep and reclaim yet.
+2026-12-18 10:45:05  INFO    SPY sweep: 10:45 no sweep and reclaim yet.
+2026-12-18 10:50:05  INFO    SPY sweep: 10:50 no sweep and reclaim yet.
+2026-12-18 10:55:05  INFO    SPY sweep: 10:55 no sweep and reclaim yet.
+2026-12-18 11:00:05  INFO    SPY sweep: 11:00 no sweep and reclaim yet.
+2026-12-18 11:05:05  INFO    SPY sweep: 11:05 no sweep and reclaim yet.
+2026-12-18 11:10:05  INFO    SPY sweep: 11:10 no sweep and reclaim yet.
+2026-12-18 11:15:05  INFO    SPY sweep: 11:15 no sweep and reclaim yet.
+2026-12-18 11:20:05  INFO    SPY sweep: 11:20 no sweep and reclaim yet.
+2026-12-18 11:25:05  INFO    SPY sweep: 11:25 no sweep and reclaim yet.
+2026-12-18 11:30:05  INFO    SPY sweep: NO TRADE: no level swept and reclaimed between 09:35 and 11:30.
+2026-12-18 12:05:05  INFO    QQQ ifvg: NO TRADE: no setup filled by 12:00 ET.
+2026-12-18 12:05:05  INFO    Intraday: no open intraday trade. Done for the day.
+2026-12-18 12:05:05  INFO    ===== Intraday models finished =====
